@@ -1,0 +1,48 @@
+{
+  "name": "save-our-sunday",
+  "productName": "Save Our Sunday",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A cute roguelike survivor game for one or two players, starring Kopi the bear and Susu the panda.",
+  "author": "retrofrog",
+  "main": "desktop/main.js",
+  "scripts": {
+    "prepare-app": "node scripts/prepare.js",
+    "start": "npm run prepare-app && electron .",
+    "build:win": "npm run prepare-app && electron-builder --win --x64 --publish never",
+    "build:installer": "npm run prepare-app && electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "io.github.retrofrog.saveoursunday",
+    "files": [
+      "desktop/main.js",
+      "desktop/app/**"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "desktop/icon"
+    },
+    "electronLanguages": [
+      "en-US"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "desktop/icon/icon.ico"
+    },
+    "portable": {
+      "artifactName": "SaveOurSunday-${version}-portable.exe"
+    },
+    "nsis": {
+      "artifactName": "SaveOurSunday-${version}-setup.exe",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

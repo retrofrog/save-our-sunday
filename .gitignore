@@ -1,0 +1,4 @@
+node_modules/
+dist/
+desktop/app/
+v[0-9]*-*.html
