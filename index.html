@@ -268,7 +268,7 @@ const hash=(x,y)=>{let h=(x*374761393+y*668265263)|0;h=(h^(h>>>13))*1274126177|0
 
 /* ---------- content ---------- */
 const FOE={
- dust:{hp:7,sp:88,r:15,d:4,xp:1},sock:{hp:15,sp:58,r:19,d:6,xp:1},clock:{hp:26,sp:62,r:23,d:9,xp:2,dash:1},mail:{hp:24,sp:50,r:21,d:7,xp:2,shoot:1},plate:{hp:80,sp:38,r:31,d:12,xp:4},
+ dust:{hp:7,sp:88,r:15,d:5,xp:1},sock:{hp:15,sp:58,r:19,d:7,xp:1},clock:{hp:26,sp:62,r:23,d:11,xp:2,dash:1},mail:{hp:24,sp:50,r:21,d:8,xp:2,shoot:1},plate:{hp:80,sp:38,r:31,d:14,xp:4},
  heap:{hp:1200,sp:40,r:72,d:10,xp:40,boss:'Laundry Heap'},snooze:{hp:8000,sp:50,r:66,d:12,xp:70,boss:'Snooze King'},monday:{hp:44000,sp:60,r:92,d:22,xp:0,boss:'The Monday'}};
 const WPN={
  string:['Heartstring','The thread between you two cuts any chore that crosses it.','Both'],
@@ -282,13 +282,16 @@ const WPN={
  nap:['Nap attack','Heavy Zs drop on chores and slow them down.','Kopi']};
 const CHM={
  sauce:['Hot sauce','+12% damage'],coffee:['Strong coffee','Attacks come 8% sooner'],duvet:['Big duvet','+10% attack size'],slip:['Fast slippers','+8% walking speed'],
- cookie:['Cookie tin','+20 health, and heals 20 now'],pocket:['Deep pockets','+30% pickup reach'],tea:['Honey tea','Recover 0.5 health a second']};
+ cookie:['Cookie tin','+20 health, and heals 20 now'],pocket:['Deep pockets','+30% pickup reach'],tea:['Honey tea','Recover 0.5 health a second'],
+ kopiT:['Kopi training','+8% damage for Kopi, +6 health, tougher'],susuT:['Susu training','+8% damage for Susu, 4% faster walk']};
 const DUET=[
  {id:'bath',a:'bubble',b:'steam',n:'Bubble bath',t:'Bubbles burst into clouds of steam.'},
  {id:'sleep',a:'pillow',b:'nap',n:'Sleepover',t:'Pillows burst on impact and make chores drowsy.'},
  {id:'knit',a:'string',b:'yarn',n:'Knitted together',t:'Heartstring hits twice as hard, and yarn circles Kopi too.'},
  {id:'brek',a:'toast',b:'bubble',n:'Breakfast in bed',t:'Toast flies through everything and flies out behind you too.'}];
 const SECRET={
+ kopi:{c:'kopiT',q:3,n:'Espresso flood',t:'Two more cups, and wider puddles that stay hot for longer.',h:'A great coffee needs a well trained barista.'},
+ susu:{c:'susuT',q:3,n:'Milkshake monsoon',t:'Three cartons at once, each with four more bounces.',h:'Practice makes the milk fly further.'},
  string:{c:'tea',n:'Rainbow ribbon',t:'Wider, twice as sharp, and every cut heals a little.',h:'A thread this strong wants something sweet to sip.'},
  bubble:{c:'coffee',n:'Bubble storm',t:'Three more bubbles in every breath.',h:'What if the bubble blower could not sit still?'},
  pillow:{c:'sauce',n:'Pillow avalanche',t:'Five pillows at once, in a wide fan.',h:'Throw it like your tongue is on fire.'},
@@ -300,12 +303,18 @@ const LATTE={n:'Kopi Susu',t:'Coffee and milk swirl out from you both in waves t
 const MOON={n:'Moon acorn',t:'+25% damage and +15% attack size for the run.',h:'A ring of blue toadstools grows somewhere near camp. It likes hugs.'};
 const STAT={kopi:'6 to 16 damage a tick, 1 to 3 cups',susu:'14 to 30 damage, 3 to 7 hits',string:'8 to 22 damage a tick',bubble:'13 to 29 damage, 1 to 3 bubbles',pillow:'24 to 56 damage, hits 3 to 7 chores',yarn:'10 to 22 damage, 2 to 6 balls',steam:'6 to 15 damage a tick',toast:'11 to 23 damage, 3 to 7 slices',nap:'27 to 63 damage, 1 to 3 Zs'};
 const evo=k=>G.evo[k],steamR=()=>(80+14*G.w.steam)*S.area*(evo('steam')?1.45:1);
+// one place to tune 1 player against 2 players
+const BAL={hs1:1.4,hs2:1.85,boss1:1.4,boss2:1.75,hp2:.7};
+const KT='+8% damage for Kopi, +6 health, and he takes less damage',ST='+8% damage for Susu, and she walks 4% faster';
+const HERO={
+ kopiT:[KT,KT,KT+'. His roll leaves a hot coffee puddle',KT,KT+'. Double shot: he attacks 20% sooner'],
+ susuT:[ST,ST,ST+'. Her roll splashes cold milk',ST,ST+'. Sugar rush: she attacks 20% sooner']};
 const HOME={
  dmg:['Fluffier pillows','+6% damage'],hp:['Bigger breakfast','+12 health'],spd:['Morning stretch','+3% walking speed'],mag:['Long arms','+15% pickup reach'],re:['Second thoughts','+1 reroll per run']};
 const ups=k=>save.up[k]|0,price=k=>25*(ups(k)+1)**2;
 
 const icon=id=>fin(iconRaw(id),1.8,INK,.8);
-function iconRaw(id){return mk(72,72,c=>{c.scale(.92,.92);if(id.startsWith('evo:')){c.drawImage(iconRaw(id.slice(4)),-34,-30,64,64);c.translate(20,-20);return star(c,11,'#fff0a8','#ffb000')}if(id=='???'){c.font='900 44px Grandstander,sans-serif';c.textAlign='center';c.fillStyle='#ffd166';return c.fillText('?',0,15)}if(id=='moon'){ell(c,0,8,17,20,'#e8f0ff');ell(c,-5,4,6,9,'#fff');rr(c,-22,-16,44,15,8,'#8f7fb5');ln(c,[0,-16,4,-26],'#8f7fb5',5);return}if(id=='latte'){c.drawImage(FX.kopi,-34,-18,48,50);c.drawImage(FX.susu,-6,-32,44,52);heart(c,-14,-22,8,'#ff4d73');return}if(id=='basket')return c.drawImage(FX.basket,-36,-34,72,68);const p=(s,x=0,y=0,k=1.3)=>c.drawImage(s,x-s.w*k/2,y-s.h*k/2,s.w*k,s.h*k);
+function iconRaw(id){return mk(72,72,c=>{c.scale(.92,.92);if(id.startsWith('evo:')){c.drawImage(iconRaw(id.slice(4)),-34,-30,64,64);c.translate(20,-20);return star(c,11,'#fff0a8','#ffb000')}if(id=='???'){c.font='900 44px Grandstander,sans-serif';c.textAlign='center';c.fillStyle='#ffd166';return c.fillText('?',0,15)}if(id=='moon'){ell(c,0,8,17,20,'#e8f0ff');ell(c,-5,4,6,9,'#fff');rr(c,-22,-16,44,15,8,'#8f7fb5');ln(c,[0,-16,4,-26],'#8f7fb5',5);return}if(HERO[id]){c.beginPath();c.arc(0,0,31,0,TAU);c.fillStyle=id=='kopiT'?'#ffd9a0':'#ffd3e2';c.fill();c.clip();const f=heroFrame(id=='kopiT'?'bear':'panda',false,0,0);c.drawImage(f,-44,-42,f.w*.8,f.h*.8);return}if(id=='latte'){c.drawImage(FX.kopi,-34,-18,48,50);c.drawImage(FX.susu,-6,-32,44,52);heart(c,-14,-22,8,'#ff4d73');return}if(id=='basket')return c.drawImage(FX.basket,-36,-34,72,68);const p=(s,x=0,y=0,k=1.3)=>c.drawImage(s,x-s.w*k/2,y-s.h*k/2,s.w*k,s.h*k);
  const d=DUET.find(q=>q.id==id);if(d){c.drawImage(iconRaw(d.a),-36,-34,46,46);c.drawImage(iconRaw(d.b),-8,-10,46,46);heart(c,14,-20,8,'#ff4d73');return}
  if(FX[id]&&id!='cookie')return p(FX[id]);
  ({string(){c.beginPath();c.moveTo(-26,12);c.quadraticCurveTo(0,34,26,12);c.strokeStyle='#ff5c8a';c.lineWidth=6;c.stroke();heart(c,0,-6,16,'#ff5c8a')},
@@ -325,17 +334,20 @@ function newRun(who=save.who,two=false,map=save.map){
  const ra=rnd(TAU);G={two,map,ring:{x:Math.cos(ra)*880,y:Math.sin(ra)*880},moon:0,evo:{},basket:0,goldT:150,t:0,hp:100+12*ups('hp'),lv:1,xp:0,need:6,kills:0,btn:0,who:two?'panda':who,h:{panda:mkH(-60),bear:mkH(60)},foes:[],shots:[],bad:[],gems:[],fx:[],txt:[],zones:[],w:{string:1,kopi:1,susu:1},pud:[],warn:[],waves:[],latte:0,ptick:0,say:null,chat:1.2,love:0,hi:0,c:{},duet:{},cd:{},hug:0,hugging:0,spawn:0,boss:null,bossN:0,shake:0,ang:0,pend:0,re:2+ups('re'),fd:[1,0],cam:{x:0,y:0},won:false,tick:0,stick:0};
  $('swap').hidden=$('roll').hidden=two;$('hp2').hidden=!two;document.activeElement?.blur();
  stats();state='play';$('title').hidden=true;$('modal').hidden=true;$('hud').hidden=false;gear();audio();note(0,-100,two?'Susu: WASD, F rolls   Kopi: arrows, / rolls':'Roll: F   Swap: Q   Hug: Space','#fff3dc',4)}
-const mkH=x=>({x,y:0,f:x>0?-1:1,mv:false,inv:0,hp:75+9*ups('hp'),down:false,rv:0,roll:0,rcd:0,dx:x>0?-1:1,dy:0});
+const mkH=x=>({x,y:0,f:x>0?-1:1,mv:false,inv:0,hp:(100+12*ups('hp'))*BAL.hp2,down:false,rv:0,roll:0,rcd:0,dx:x>0?-1:1,dy:0});
 let S={};
-function stats(){const c=G.c,n=k=>c[k]|0;S={dmg:(G.moon?1.25:1)*(1+.12*n('sauce'))*(1+.06*ups('dmg')),cd:.92**n('coffee'),area:(1+.1*n('duvet'))*(G.moon?1.15:1),sp:165*(1+.08*n('slip'))*(1+.03*ups('spd')),mag:95*(1+.3*n('pocket'))*(1+.15*ups('mag')),max:100+12*ups('hp')+20*n('cookie'),reg:.5*n('tea')}}
+function stats(){const c=G.c,n=k=>c[k]|0;S={dmg:(G.moon?1.25:1)*(1+.12*n('sauce'))*(1+.06*ups('dmg')),cd:.92**n('coffee'),area:(1+.1*n('duvet'))*(G.moon?1.15:1),sp:165*(1+.08*n('slip'))*(1+.03*ups('spd')),mag:95*(1+.3*n('pocket'))*(1+.15*ups('mag')),max:100+12*ups('hp')+20*n('cookie')+6*n('kopiT'),reg:.5*n('tea')}}
+const tl=w=>G.c[w=='bear'?'kopiT':'susuT']|0,tm=w=>1+.08*tl(w);
 const lead=()=>G.h[G.who],mate=()=>G.h[G.who=='panda'?'bear':'panda'];
-function heal(n){if(!G.two){G.hp=Math.min(S.max,G.hp+n);return}for(const h of[G.h.panda,G.h.bear])if(!h.down)h.hp=Math.min(S.max*.75,h.hp+n);low()}
-const low=()=>{G.hp=Math.min(...[G.h.panda,G.h.bear].filter(h=>!h.down).map(h=>h.hp/.75))};
-const SAY={start:['Off we go!','Stay close to me'],boss:['Behind you!','That one is big','Hold my paw!'],gold:['Ooh, shiny!','Is that for us?'],basket:['Yay, a treat!','Sharing is caring'],low:['I need a hug','Careful!'],chat:['Snack after this?','You are doing great','Sunday is ours','I packed cookies','Best team ever','Is it nap time yet?']};
+function heal(n){if(!G.two){G.hp=Math.min(S.max,G.hp+n);return}for(const h of[G.h.panda,G.h.bear])if(!h.down)h.hp=Math.min(S.max*BAL.hp2,h.hp+n);low()}
+const low=()=>{G.hp=Math.min(...[G.h.panda,G.h.bear].filter(h=>!h.down).map(h=>h.hp/BAL.hp2))};
+const SAY={save:['I have got you!','Not today!'],start:['Off we go!','Stay close to me'],boss:['Behind you!','That one is big','Hold my paw!'],gold:['Ooh, shiny!','Is that for us?'],basket:['Yay, a treat!','Sharing is caring'],low:['I need a hug','Careful!'],chat:['Snack after this?','You are doing great','Sunday is ours','I packed cookies','Best team ever','Is it nap time yet?']};
 function say(h,k){if(!h||h.down)return;G.say={h,s:pick(SAY[k]),l:2.4,m:2.4};G.chat=rnd(18,28)}
 const nm=h=>h==G.h.panda?'Susu':'Kopi';
-function revive(h,k){h.down=false;h.rv=0;h.hp=S.max*.75*k;h.inv=1.6;low();note(h.x,h.y-70,nm(h)+' is back up','#ffb3c8',1.8);ring(h.x,h.y,120,'#ff8fb0',.6);sfx('level')}
-function doRoll(h){if(state!='play'||G.hugging||h.down||h.rcd>0)return;h.rcd=1.8;h.roll=.28;h.inv=Math.max(h.inv,.4);puff(h.x,h.y+20,'#e8dcc0',5,90);sfx('roll')}
+function revive(h,k){h.down=false;h.rv=0;h.hp=S.max*BAL.hp2*k;h.inv=1.6;low();note(h.x,h.y-70,nm(h)+' is back up','#ffb3c8',1.8);ring(h.x,h.y,120,'#ff8fb0',.6);sfx('level')}
+function doRoll(h){if(state!='play'||G.hugging||h.down||h.rcd>0)return;h.rcd=1.8;h.roll=.28;h.inv=Math.max(h.inv,.4);puff(h.x,h.y+20,'#e8dcc0',5,90);sfx('roll');
+ if(h==G.h.bear&&tl('bear')>2)G.pud.push({x:h.x,y:h.y+14,sx:h.x,sy:h.y,fly:0,t:2.4,m:2.4,r:62*S.area,d:8*tm('bear')});
+ if(h==G.h.panda&&tl('panda')>2){blast(h.x,h.y,120*S.area,22*tm('panda'),{kb:200,slow:2});ring(h.x,h.y,120*S.area,'#ffffff',.4)}}
 const d2=(a,b)=>(a.x-b.x)**2+(a.y-b.y)**2;
 const dashV=(e,mn)=>e.b.sp*(1+mn*.05)*(e.b.boss?7.5:4.6);
 function near(p,max=700,skip){let b=null,m=max*max;for(const e of G.foes){if(e.dead||skip&&skip.has(e))continue;const q=d2(p,e);if(q<m){m=q;b=e}}return b}
@@ -351,13 +363,14 @@ function die(e){e.dead=true;G.kills++;if(!G.hugging)G.hug=Math.min(100,G.hug+(e.
  if(e.gold||e.k=='heap'||e.k=='snooze')drop(e.x,e.y,'basket');if(Math.random()<.035)drop(e.x,e.y,'btn',1);if(Math.random()<.008)drop(e.x,e.y,'cookie');
  if(e.b.boss){for(let i=0;i<12;i++)drop(e.x+rnd(-90,90),e.y+rnd(-90,90),'btn',1);drop(e.x,e.y,'cookie');G.boss=null;G.shake=.5;if(e.k=='monday'){G.won=true;finish()}}}
 function blast(x,y,r,d,o={}){for(const e of G.foes){const q=Math.hypot(e.x-x,e.y-y);if(q<r+e.r){const k=(o.kb||0)/(q||1);hurt(e,d,(e.x-x)*k,(e.y-y)*k,1);if(o.slow)e.slow=o.slow}}}
-function ouch(h,d){if(h.down||h.inv>0||G.hugging||state!='play')return;const me=h==lead();if(!me&&!G.two)d*=.5;if(G.two?h==G.h.bear:G.who=='bear')d*=.75;h.inv=.55;G.shake=Math.max(G.shake,.18);puff(h.x,h.y,'#ff6b5e',5);sfx('hurt',.15);
- if(!G.two){G.hp-=d;if(G.hp<=0){G.hp=0;finish()}return}
+function ouch(h,d){if(h.down||h.inv>0||G.hugging||state!='play')return;const me=h==lead();if(!me&&!G.two)d*=.5;if(G.two?h==G.h.bear:G.who=='bear')d*=.75-.03*tl('bear');h.inv=.55;G.shake=Math.max(G.shake,.18);puff(h.x,h.y,'#ff6b5e',5);sfx('hurt',.15);
+ if(!G.two){G.hp-=d;if(G.hp<=0){if(G.wind){G.hp=0;finish();return}
+  G.wind=1;G.hp=S.max*.4;G.h.panda.inv=G.h.bear.inv=2.2;G.bad.length=0;blast(h.x,h.y,280*S.area,40+G.lv*4,{kb:420,slow:1.5});ring(h.x,h.y,280*S.area,'#ff8fb0',.6);note(h.x,h.y-95,nm(mate())+' catches you!','#ffb3c8',2.4);say(mate(),'save');sfx('hug')}return}
  h.hp-=d;if(h.hp>0)return low();h.hp=0;h.down=true;h.rv=0;h.roll=0;if(G.h.panda.down&&G.h.bear.down){G.hp=0;return finish()}low();note(h.x,h.y-80,nm(h)+' is down! Stay close to help','#ffd166',2.6);sfx('bad')}
 
 const FIRE={
- kopi(l,P){const n=l>=5?3:l>=3?2:1,used=new Set;for(let i=0;i<n;i++){const e=near(P,460,used);if(!e)return i?1.7:.2;used.add(e);for(const q of G.foes)if(d2(q,e)<70**2)used.add(q);G.pud.push({x:e.x,y:e.y,sx:P.x,sy:P.y-20,fly:.42,t:2.5,m:2.5,r:(50+6*l)*S.area,d:4+2.4*l})}return 1.7},
- susu(l,P){const e=near(P,600);if(!e)return .2;const a=Math.atan2(e.y-P.y,e.x-P.x);G.shots.push({k:'susu',x:P.x,y:P.y-10,vx:Math.cos(a)*380,vy:Math.sin(a)*380,d:10+4*l,r:16*S.area,p:2+l,l:2.6,tg:e,hit:new Set,kb:60});return 1},
+ kopi(l,P){const n=(l>=5?3:l>=3?2:1)+(evo('kopi')?2:0),used=new Set;for(let i=0;i<n;i++){const e=near(P,460,used);if(!e)return i?1.7:.2;used.add(e);for(const q of G.foes)if(d2(q,e)<70**2)used.add(q);G.pud.push({x:e.x,y:e.y,sx:P.x,sy:P.y-20,fly:.42,t:evo('kopi')?3.6:2.5,m:evo('kopi')?3.6:2.5,r:(50+6*l)*S.area*(evo('kopi')?1.35:1),d:4+2.4*l})}return 1.7},
+ susu(l,P){const e=near(P,600);if(!e)return .2;const a=Math.atan2(e.y-P.y,e.x-P.x);for(let i=0;i<(evo('susu')?3:1);i++)G.shots.push({k:'susu',x:P.x,y:P.y-10,vx:Math.cos(a+(i+1>>1)*(i%2?.7:-.7))*380,vy:Math.sin(a+(i+1>>1)*(i%2?.7:-.7))*380,d:10+4*l,r:16*S.area,p:2+l+(evo('susu')?4:0),l:2.6,tg:e,hit:new Set,kb:60});return 1},
  bubble(l,P){const used=new Set;for(let i=0;i<1+(l>>1)+(evo('bubble')?3:0);i++){const e=near(P,620,used)||near(P,620);if(!e)return .2;used.add(e);const a=Math.atan2(e.y-P.y,e.x-P.x)+rnd(-.3,.3);G.shots.push({k:'bubble',x:P.x,y:P.y-10,vx:Math.cos(a)*330,vy:Math.sin(a)*330,d:9+4*l,r:14*S.area,p:1,l:2,tg:e,hit:new Set})}return .9},
  pillow(l,P){const e=near(P,560);if(!e)return .2;const a=Math.atan2(e.y-P.y,e.x-P.x);for(let i=0;i<(evo('pillow')?5:l>=4?2:1);i++)G.shots.push({k:'pillow',x:P.x,y:P.y-8,vx:Math.cos(a+(evo('pillow')?i-2:i)*.35)*390,vy:Math.sin(a+(evo('pillow')?i-2:i)*.35)*390,d:16+8*l,r:(20+3*l)*S.area,p:2+l,l:1.5,hit:new Set,kb:190});return 1.5},
  toast(l,P){if(G.two&&(G.alt=!G.alt)&&!mate().down)P=mate();if(evo('toast')){for(let i=0;i<12;i++){const q=i/12*TAU+G.t;G.shots.push({k:'toast',x:P.x,y:P.y-8,vx:Math.cos(q)*470,vy:Math.sin(q)*470,d:11+3*l,r:14*S.area,p:G.duet.brek?99:3,l:.9,hit:new Set,kb:60})}return 1.3}const a=Math.atan2(G.fd[1],G.fd[0]),n=2+l;for(const back of G.duet.brek?[0,Math.PI]:[0])for(let i=0;i<n;i++){const q=a+back+(i-(n-1)/2)*.17;G.shots.push({k:'toast',x:P.x,y:P.y-8,vx:Math.cos(q)*470,vy:Math.sin(q)*470,d:8+3*l,r:13*S.area,p:G.duet.brek?99:2,l:.9,hit:new Set,kb:60})}return 1.6},
@@ -372,7 +385,7 @@ function update(dt){
  // leader
  const ax=(l,q,u,d)=>[(keys[q]?1:0)-(keys[l]?1:0),(keys[d]?1:0)-(keys[u]?1:0)],A=ax('a','d','w','s'),B=ax('arrowleft','arrowright','arrowup','arrowdown');
  for(const h of[L,M]){h.rcd-=dt;if(h.roll>0){h.roll-=dt;h.x+=h.dx*620*dt;h.y+=h.dy*620*dt}}
- const go=(h,ix,iy,who,j)=>{if(h.down||h.roll>0){h.mv=false;return}if(j.on){ix=j.dx;iy=j.dy}const m=Math.hypot(ix,iy);h.mv=m>.12;if(!h.mv)return;h.dx=ix/m;h.dy=iy/m;const q=Math.min(1,m)/m,sp=S.sp*(who=='panda'?1.12:1);if(!G.hugging){h.x+=ix*q*sp*dt;h.y+=iy*q*sp*dt}if(h==L||G.two&&G.alt)G.fd=[ix/m,iy/m];if(Math.abs(ix)>.1)h.f=Math.sign(ix)};
+ const go=(h,ix,iy,who,j)=>{if(h.down||h.roll>0){h.mv=false;return}if(j.on){ix=j.dx;iy=j.dy}const m=Math.hypot(ix,iy);h.mv=m>.12;if(!h.mv)return;h.dx=ix/m;h.dy=iy/m;const q=Math.min(1,m)/m,sp=S.sp*(who=='panda'?1.12+.04*tl('panda'):1);if(!G.hugging){h.x+=ix*q*sp*dt;h.y+=iy*q*sp*dt}if(h==L||G.two&&G.alt)G.fd=[ix/m,iy/m];if(Math.abs(ix)>.1)h.f=Math.sign(ix)};
  if(G.two){go(L,...A,'panda',joys[0]);if(!G.hugging)go(M,...B,'bear',joys[1])}else go(L,clamp(A[0]+B[0],-1,1),clamp(A[1]+B[1],-1,1),G.who,joys[0]);
  // partner: circles the leader so the heartstring sweeps
  G.ang+=dt*.75;let tx=L.x+Math.cos(G.ang)*165,ty=L.y+Math.sin(G.ang)*140;
@@ -384,10 +397,10 @@ function update(dt){
  trunk(L,13);trunk(M,13);const fx=G.two?(L.x+M.x)/2:L.x,fy=G.two?(L.y+M.y)/2:L.y;
  G.cam.x+=(fx-G.cam.x)*Math.min(1,dt*7);G.cam.y+=(fy-G.cam.y)*Math.min(1,dt*7);G.shake=Math.max(0,G.shake-dt);
  // spawns
- const mn=G.t/60,hs=(1+mn*.55+Math.max(0,mn-3)*1.05)*(G.two?1.4:1);
+ const mn=G.t/60,hs=(1+mn*.55+Math.max(0,mn-3)*1.05)*(G.two?BAL.hs2:BAL.hs1);
  G.spawn-=dt;const cap=Math.min(230,16+G.t*.52)*(G.boss?.6:1);
  if(G.spawn<=0){G.spawn=Math.max(.16,.85-G.t*.0018);for(let i=0;i<1+mn*.55;i++)if(G.foes.length<cap){const bag=['sock','sock','dust'];if(mn>.8)bag.push('dust','clock');if(mn>1.8)bag.push('mail');if(mn>2.8)bag.push('plate','clock');if(mn>5)bag.push('plate','mail','clock');const k=pick(bag),[x,y]=edge();if(k=='dust')for(let j=0;j<3;j++)foe(k,x+rnd(-40,40),y+rnd(-40,40),hs);else foe(k,x,y,hs)}}
- const bl=[[120,'heap'],[285,'snooze'],[END,'monday']][G.bossN];if(bl&&G.t>=bl[0]&&!G.boss){G.bossN++;const[x,y]=edge();G.boss=foe(bl[1],x,y,G.two?1.4:1);sfx('boss');say(M,'boss');note(L.x,L.y-110,FOE[bl[1]].boss+' is here','#ffd166',2.6)}
+ const bl=[[120,'heap'],[285,'snooze'],[END,'monday']][G.bossN];if(bl&&G.t>=bl[0]&&!G.boss){G.bossN++;const[x,y]=edge();G.boss=foe(bl[1],x,y,G.two?BAL.boss2:BAL.boss1);sfx('boss');say(M,'boss');note(L.x,L.y-110,FOE[bl[1]].boss+' is here','#ffd166',2.6)}
  if(G.t>G.goldT){G.goldT+=55;const[x,y]=edge(),e=foe(pick(['sock','clock','plate']),x,y,hs*9);e.gold=1;e.r*=1.5;say(M,'gold');note(L.x,L.y-110,'A golden chore appears','#ffd166',2)}
  if(G.say&&(G.say.l-=dt)<=0)G.say=null;G.chat-=dt;if(G.chat<=0){say(G.two?pick([L,M]):M,!G.hi?'start':G.hp<S.max*.35?'low':'chat');G.hi=1};
  if(!L.down&&!M.down&&d2(L,M)<82**2&&(G.love-=dt)<=0){G.love=.55;G.fx.push({x:(L.x+M.x)/2+rnd(-14,14),y:Math.min(L.y,M.y)-62,vx:rnd(-12,12),vy:-46,l:1,m:1,r:6,col:'#ff7f9c',hrt:1})}
@@ -408,10 +421,10 @@ function update(dt){
   if(d2(e,L)>far){const[x,y]=edge();e.x=x;e.y=y}}
  if(state!='play')return;
  // weapons
- for(const k in FIRE)if(G.w[k]&&!(OWN[k]&&G.h[OWN[k]].down)){G.cd[k]=(G.cd[k]??.3)-dt;if(G.cd[k]<=0)G.cd[k]=FIRE[k](G.w[k],OWN[k]?G.h[OWN[k]]:L.down?M:L)*S.cd}
+ for(const k in FIRE)if(G.w[k]&&!(OWN[k]&&G.h[OWN[k]].down)){G.cd[k]=(G.cd[k]??.3)-dt;if(G.cd[k]<=0){const n0=[G.shots.length,G.pud.length,G.zones.length];G.cd[k]=FIRE[k](G.w[k],OWN[k]?G.h[OWN[k]]:L.down?M:L)*S.cd*(OWN[k]&&tl(OWN[k])>4?.8:1);if(OWN[k])[G.shots,G.pud,G.zones].forEach((a,i)=>{for(let j=n0[i];j<a.length;j++)a[j].d*=tm(OWN[k])})}}
  G.tick-=dt;if(G.tick<=0&&!L.down&&!M.down){G.tick=.3*S.cd;const l=G.w.string,dx=M.x-L.x,dy=M.y-L.y,q=dx*dx+dy*dy||1,w=(12+3*l)*S.area*(evo('string')?1.6:1);let hl=0;for(const e of G.foes){const u=clamp(((e.x-L.x)*dx+(e.y-L.y)*dy)/q,0,1);if(Math.hypot(L.x+dx*u-e.x,L.y+dy*u-e.y)<w+e.r)hurt(e,(5+3.5*l)*(G.duet.knit?2:1)*(evo('string')?2:1),0,0,1),hl++}if(evo('string'))heal(Math.min(1,hl*.12))}
- if(G.w.steam&&!Oa.down){G.stick-=dt;if(G.stick<=0){G.stick=.4*S.cd;blast(Oa.x,Oa.y,steamR(),(4+2.2*G.w.steam)*(evo('steam')?2:1),{kb:25})}}
- if(G.w.yarn)for(const b of yarns())for(const e of G.foes)if(e.yt<=0&&d2(b,e)<(e.r+17*S.area)**2){e.yt=.4;const q=Math.hypot(e.x-b.h.x,e.y-b.h.y)||1;hurt(e,7+3*G.w.yarn,(e.x-b.h.x)/q*120,(e.y-b.h.y)/q*120)}
+ if(G.w.steam&&!Oa.down){G.stick-=dt;if(G.stick<=0){G.stick=.4*S.cd;blast(Oa.x,Oa.y,steamR(),(4+2.2*G.w.steam)*tm('bear')*(evo('steam')?2:1),{kb:25})}}
+ if(G.w.yarn)for(const b of yarns())for(const e of G.foes)if(e.yt<=0&&d2(b,e)<(e.r+17*S.area)**2){e.yt=.4;const q=Math.hypot(e.x-b.h.x,e.y-b.h.y)||1;hurt(e,(7+3*G.w.yarn)*tm('panda'),(e.x-b.h.x)/q*120,(e.y-b.h.y)/q*120)}
  G.ptick-=dt;const pt=G.ptick<=0;if(pt)G.ptick=.35;
  for(const p of G.pud){if(p.fly>0){p.fly-=dt;if(p.fly<=0){blast(p.x,p.y,p.r,p.d,{kb:30});puff(p.x,p.y,'#a8683c',7,150)}continue}p.t-=dt;if(pt)blast(p.x,p.y,p.r,p.d)}
  if(G.latte){G.latte-=dt;if(G.latte<=0){G.latte=3;for(const h of[L,M])if(!h.down)G.waves.push({x:h.x,y:h.y,r:10,max:290*S.area,hit:new Set});heal(3)}G.latte=G.latte||.01}
@@ -449,12 +462,13 @@ function render(){
  if(G.ring){const R=G.ring;ell(g,R.x,R.y,80,56,G.moon?'#ffffff18':'#fff0a833');for(let i=0;i<10;i++){const a=i/10*TAU;cap(g,R.x+Math.cos(a)*84,R.y+Math.sin(a)*60,.9,G.moon?'#8f7fb5':'#6fd3ff')}if(!G.moon)heart(g,R.x,R.y,9+Math.sin(G.t*3)*2,'#fff0a8')}
  const hw=W/Z/2+130,hh=H/Z/2+130,vis=o=>Math.abs(o.x-G.cam.x)<hw&&Math.abs(o.y-G.cam.y)<hh,t=G.t,L=lead();
  if(G.w.steam&&!G.h.bear.down){const h=G.h.bear,r=steamR();ell(g,h.x,h.y,r,r,'#e8fbff22');for(let i=0;i<9;i++){const a=i/9*TAU+t*.5;ell(g,h.x+Math.cos(a)*r*.86,h.y+Math.sin(a)*r*.86,15+Math.sin(t*3+i)*4,13,'#f2fdff3d')}}
- for(const p of G.pud){if(p.fly>0)continue;const k=Math.min(1,p.t*2)*Math.min(1,(p.m-p.t)*8);g.globalAlpha=.85*Math.min(1,p.t*2);ell(g,p.x,p.y,p.r*k,p.r*.72*k,'#5a3018');ell(g,p.x-3,p.y-3,p.r*.86*k,p.r*.58*k,'#8a5228');ell(g,p.x-p.r*.25,p.y-p.r*.2,p.r*.3*k,p.r*.12*k,'#c98d55');for(let i=0;i<3;i++){g.globalAlpha=.35;ell(g,p.x+(i-1)*p.r*.4,p.y-14-((t*30+i*13)%26),6,8,'#fff')}g.globalAlpha=1}
+ for(const p of G.pud){if(p.fly>0)continue;if(p.t<=0)continue;const k=Math.max(0,Math.min(1,p.t*2)*Math.min(1,(p.m-p.t)*8));g.globalAlpha=.85*Math.min(1,p.t*2);ell(g,p.x,p.y,p.r*k,p.r*.72*k,'#5a3018');ell(g,p.x-3,p.y-3,p.r*.86*k,p.r*.58*k,'#8a5228');ell(g,p.x-p.r*.25,p.y-p.r*.2,p.r*.3*k,p.r*.12*k,'#c98d55');for(let i=0;i<3;i++){g.globalAlpha=.35;ell(g,p.x+(i-1)*p.r*.4,p.y-14-((t*30+i*13)%26),6,8,'#fff')}g.globalAlpha=1}
  for(const w of G.waves){g.globalAlpha=1-w.r/w.max*.75;for(const[o,col,lw]of[[0,'#8a5228',16],[-13,'#fff6e6',11],[-24,'#d9a066',8]])if(w.r+o>0){g.beginPath();g.arc(w.x,w.y,w.r+o,0,TAU);g.strokeStyle=col;g.lineWidth=lw;g.stroke()}g.globalAlpha=1}
  // ground warnings: shape shows where, fill shows when
  for(const w of G.warn){const k=1-w.t/w.m;ell(g,w.x,w.y,w.r,w.r,'#ff3d5a33');ell(g,w.x,w.y,w.r*k,w.r*k,'#ff3d5a66');g.beginPath();g.arc(w.x,w.y,w.r,0,TAU);g.setLineDash([12,8]);g.strokeStyle='#fff3dc';g.lineWidth=4;g.stroke();g.setLineDash([])}
  for(const e of G.foes){const B=e.b.boss,mvT=B?.45:.4;if(e.dash>mvT){const k=1-(e.dash-mvT)/(B?.85:.4),len=dashV(e,t/60)*mvT+e.r;g.save();g.translate(e.x,e.y);g.rotate(Math.atan2(e.dy,e.dx));const w=e.r*(B?1.7:1.1);rr(g,0,-w/2,len,w,w*.3,B?'#ff3d5a3d':'#ff3d5a26');rr(g,0,-w/2,len*k,w,w*.3,B?'#ff3d5a66':'#ff3d5a33');if(B)ln(g,[len-w*.3,-w*.22,len-w*.08,0,len-w*.3,w*.22],'#fff3dc',6);g.restore()}
   if(e.ch>0){const n=e.k=='monday'?14:12;for(let i=0;i<n;i++){const a=e.o+i/n*TAU,c0=Math.cos(a),s0=Math.sin(a);g.setLineDash([10,10]);ln(g,[e.x+c0*e.r,e.y+s0*e.r,e.x+c0*(e.r+190*(1-e.ch/.85)),e.y+s0*(e.r+190*(1-e.ch/.85))],'#ff8a9a',5)}g.setLineDash([])}}
+ for(const w of['panda','bear'])if(tl(w)>2&&!G.h[w].down){const h=G.h[w],n=tl(w);for(let i=0;i<n;i++){const a=t*1.3+i/n*TAU;g.save();g.translate(h.x+Math.cos(a)*38,h.y+25+Math.sin(a)*14);star(g,4.5,'#fff0a8',n>4?'#ff9d2e':'#ffc83d');g.restore()}}
  for(const h of[G.h.panda,G.h.bear]){if(h.rcd>0&&(G.two||h==L)){g.beginPath();g.ellipse(h.x,h.y+25,36,14,0,-Math.PI/2,-Math.PI/2+TAU*(1-h.rcd/1.8));g.strokeStyle='#fff3dccc';g.lineWidth=4;g.stroke()}if(h.down){ell(g,h.x,h.y+10,72,72,'#ff8fb026');g.beginPath();g.arc(h.x,h.y+10,72,0,TAU);g.setLineDash([9,9]);g.strokeStyle='#ffd9e4';g.lineWidth=3;g.stroke();g.setLineDash([]);if(h.rv>0){g.beginPath();g.arc(h.x,h.y+10,72,-Math.PI/2,-Math.PI/2+h.rv*TAU);g.strokeStyle='#ff5c8a';g.lineWidth=9;g.stroke()}}}
  for(const z of G.zones){ell(g,z.x,z.y,z.r,z.r,'#4a3a8a44');put(FX.nap,z.x,z.y-z.t*420,1.5)}
  for(const q of G.gems)if(vis(q))put(q.k=='xp'?FX[q.v<2?'gem1':q.v<5?'gem2':'gem3']:FX[q.k],q.x,q.y+Math.sin(t*4+q.x)*2);
@@ -492,32 +506,33 @@ const fmt=s=>`${s/60|0}:${String(s%60|0).padStart(2,'0')}`;
 function modal(html){$('pan').innerHTML=html;$('modal').hidden=false;$('modal').scrollTop=0}
 function gear(){const el=$('gear');el.replaceChildren();for(const[k,l]of[...Object.entries(G.w),...Object.entries(G.c)]){const s=document.createElement('span');s.append(icon(G.evo[k]?'evo:'+k:k));const b=document.createElement('b');b.textContent=G.evo[k]?'★':l;s.append(b);el.append(s)}}
 let opts=[];
-function roll(){const o=[],nw=Object.keys(G.w).length,nc=Object.keys(G.c).length;
+function roll(){const o=[],nw=Object.keys(G.w).length,nc=Object.keys(G.c).filter(k=>!HERO[k]).length;
  for(const k in WPN){const l=G.w[k]|0;if(l<5&&(l||nw<5))o.push({k,t:'w',l,p:l?1.3:1.1})}
- for(const k in CHM){const l=G.c[k]|0;if(l<5&&(l||nc<4))o.push({k,t:'c',l,p:1})}
+ for(const k in CHM){const l=G.c[k]|0;if(l<5&&(l||HERO[k]||nc<4))o.push({k,t:'c',l,p:1})}
  const out=DUET.filter(d=>!G.duet[d.id]&&G.w[d.a]>=3&&G.w[d.b]>=3).slice(0,1).map(d=>({k:d.id,t:'d',d}));
  while(out.length<3&&o.length){let r=rnd(o.reduce((s,q)=>s+q.p,0)),i=0;while(i<o.length-1&&(r-=o[i].p)>0)i++;out.push(o.splice(i,1)[0])}
  while(out.length<3)out.push(out.some(q=>q.k=='snack')?{k:'purse',t:'x'}:{k:'snack',t:'x'}),out.length>=2&&out.at(-1).k=='purse'&&(out.length=Math.min(out.length,3));
  return out}
 const GROW={kopi:'Hotter, wider; extra cup at 3 and 5',susu:'More damage, one more bounce',string:'More damage, thicker thread',bubble:'More damage; extra bubble at 2 and 4',pillow:'Bigger, harder; second pillow at 4',yarn:'One more ball, wider circle',steam:'Hotter and wider',toast:'One more slice, more damage',nap:'Bigger; extra Z at 2 and 4'};
 const tip=o=>{const a=[];if(o.t=='w'||o.t=='c'){for(const d of DUET)if(d.a==o.k||d.b==o.k){const q=d.a==o.k?d.b:d.a;if(G.w[q]&&!G.duet[d.id])a.push('Duet with '+WPN[q][0])}for(const k in SECRET)if(save.found[k]&&(k==o.k&&G.c[SECRET[k].c]||SECRET[k].c==o.k&&G.w[k]))a.push('Leads to '+SECRET[k].n)}if(save.found.latte&&(o.k=='kopi'&&G.w.susu||o.k=='susu'&&G.w.kopi))a.push('Leads to Kopi Susu');return a.length?`<br><small>${a.join('. ')}</small>`:''};
-function openBasket(){G.basket--;state='basket';let ic,n,t;const k=Object.keys(SECRET).find(k=>G.w[k]>=5&&!G.evo[k]&&G.c[SECRET[k].c]);
+function openBasket(){G.basket--;state='basket';let ic,n,t;const k=Object.keys(SECRET).find(k=>G.w[k]>=5&&!G.evo[k]&&(G.c[SECRET[k].c]|0)>=(SECRET[k].q||1));
  if(!G.latte&&G.w.kopi>=4&&G.w.susu>=4){const nw=!save.found.latte;G.latte=.5;save.found.latte=1;store();ic='latte';n=LATTE.n;t=`${nw?'New secret found! ':''}Coffee splash and Milk toss found each other. ${LATTE.t}`;sfx('hug')}
  else if(k){G.evo[k]=1;const nw=!save.found[k];save.found[k]=1;store();ic='evo:'+k;n=SECRET[k].n;t=`${nw?'New secret found! ':''}${WPN[k][0]} and ${CHM[SECRET[k].c][0]} became something else. ${SECRET[k].t}`;sfx('hug')}
- else{const o=[...Object.keys(G.w).filter(k=>G.w[k]<5).map(k=>['w',k]),...Object.keys(G.c).filter(k=>G.c[k]<5).map(k=>['c',k])];if(o.length){const[a,k]=pick(o);G[a][k]++;ic=k;n=(a=='w'?WPN:CHM)[k][0];t=`Raised to level ${G[a][k]}. ${a=='w'?GROW[k]:CHM[k][1]}.`}else{G.btn+=20;ic='btn';n='Spare buttons';t='20 buttons for the cosy corner.'}sfx('level')}
+ else{const o=[...Object.keys(G.w).filter(k=>G.w[k]<5).map(k=>['w',k]),...Object.keys(G.c).filter(k=>G.c[k]<5).map(k=>['c',k])];if(o.length){const[a,k]=pick(o);G[a][k]++;ic=k;n=(a=='w'?WPN:CHM)[k][0];t=`Raised to level ${G[a][k]}. ${a=='w'?GROW[k]:HERO[k]?HERO[k][G[a][k]-1]:CHM[k][1]}.`}else{G.btn+=20;ic='btn';n='Spare buttons';t='20 buttons for the cosy corner.'}sfx('level')}
  stats();heal(15);gear();modal(`<div style="text-align:center"><h2>Golden basket</h2><div id="bic"></div><h3>${n}</h3><p>${t}</p><button class="go" id="tk">Take it</button></div>`);const c=icon(ic);c.style.width='120px';$('bic').append(c);$('tk').onclick=take}
 function take(){if(state!='basket')return;$('modal').hidden=true;state='play'}
 function sheet(back,spoil=false){const cell=(ic,b,e,t,c='')=>`<div class="${c}"><i data-ic="${ic}"></i><span><b>${b}</b><em>${e}</em>${t}</span></div>`,nf=Object.keys(SECRET).filter(k=>save.found[k]).length+(save.found.moon?1:0)+(save.found.latte?1:0);
  const sec=(k,o,ic,how)=>save.found[k]||spoil?cell(ic,o.n,how,o.t,save.found[k]?'ok':''):cell('???','Not found yet','Hint',o.h,'un');
  modal(`<h2>Cheat sheet</h2><p>A run holds 5 attacks and 4 charms. Each goes up to level 5.</p>
  <h3>Attacks</h3><div class="sheet">${Object.keys(WPN).map(k=>cell(k,WPN[k][0],WPN[k][2]+' · '+STAT[k],WPN[k][1]+' '+GROW[k]+'.')).join('')}</div>
- <h3>Charms</h3><div class="sheet">${Object.keys(CHM).map(k=>cell(k,CHM[k][0],'Each level',CHM[k][1])).join('')}</div>
+ <h3>Charms</h3><div class="sheet">${Object.keys(CHM).filter(k=>!HERO[k]).map(k=>cell(k,CHM[k][0],'Each level',CHM[k][1])).join('')}</div>
+ <h3>Hero upgrades</h3><p>These never use up a slot, so train both.</p><div class="sheet">${Object.keys(HERO).map(k=>cell(k,CHM[k][0],'5 levels',`Every level: ${HERO[k][0]}.<br><b>Level 3</b>${HERO[k][2].split('. ')[1]}.<br><b>Level 5</b>${HERO[k][4].split('. ')[1]}.`)).join('')}</div>
  <h3>Duets</h3><p>Offered at a level up once both attacks reach level 3.</p><div class="sheet">${DUET.map(d=>cell(d.id,d.n,WPN[d.a][0]+' + '+WPN[d.b][0],d.t)).join('')}</div>
- <h3>Secrets: ${nf} of 9 found</h3><p>Raise an attack to level 5, carry the right charm, then open a golden basket. Golden chores and the first two bosses drop them.</p><div class="sheet">${Object.keys(SECRET).map(k=>sec(k,SECRET[k],'evo:'+k,WPN[k][0]+' 5 + '+CHM[SECRET[k].c][0])).join('')}${sec('latte',LATTE,'latte','Coffee splash 4 + Milk toss 4')}${sec('moon',MOON,'moon','Hug inside the blue toadstool ring')}</div>
+ <h3>Secrets: ${nf} of 11 found</h3><p>Raise an attack to level 5, carry the right charm, then open a golden basket. Golden chores and the first two bosses drop them.</p><div class="sheet">${Object.keys(SECRET).map(k=>sec(k,SECRET[k],'evo:'+k,WPN[k][0]+' 5 + '+CHM[SECRET[k].c][0]+(SECRET[k].q?' '+SECRET[k].q:''))).join('')}${sec('latte',LATTE,'latte','Coffee splash 4 + Milk toss 4')}${sec('moon',MOON,'moon','Hug inside the blue toadstool ring')}</div>
  <div class="row pin"><button class="go" id="cl">Back</button><button id="spo">${spoil?'Hide spoilers':'Show spoilers'}</button></div>`);
  document.querySelectorAll('[data-ic]').forEach(e=>e.replaceWith(icon(e.dataset.ic)));$('cl').onclick=back;$('spo').onclick=()=>{const y=$('modal').scrollTop;sheet(back,!spoil);$('modal').scrollTop=y}}
 function setup(two){const face=(w,fit)=>mk(120,124,c=>{ell(c,0,42,46,12,'#6ea955');hero(c,w,-3,22,1.1,1,false,1,{fit})}),land=m=>mk(190,110,c=>{const M=MAP[m];c.fillStyle=M.sun;c.fillRect(-95,-55,190,110);ell(c,0,60,130,42,M.sh);const p=(q,x,y,k)=>c.drawImage(q,x-q.w*k/2,y-q.h*k,q.w*k,q.h*k);p(M.trees[0],-52,42,.42);p(M.trees[1],48,40,.42);p(M.deco[0],0,46,.7)});
- modal(`<h2>${two?'2 players':'1 player'}</h2>${two?'<p>One keyboard, a health bar each, and the heartstring runs between you. If one of you falls, the other stands close to hug them back up. On a tablet, each player drags on their own half and taps to roll.</p>':'<p>Your partner fights beside you, and you can swap at any time.</p>'}
+ modal(`<h2>${two?'2 players':'1 player'}</h2>${two?'<p>One keyboard, a health bar each, and the heartstring runs between you. If one of you falls, the other stands close to hug them back up. On a tablet, each player drags on their own half and taps to roll.</p>':'<p>Your partner fights beside you, saves you once per run, and you can swap at any time.</p>'}
  <div class="pick" id="whos">${[['panda','Susu',two?'Player 1: WASD, F to roll':'Walks 12% faster'],['bear','Kopi',two?'Player 2: arrows, / to roll':'Takes 25% less damage']].map(([k,n,t])=>`<button data-w="${k}" ${two?'disabled style="opacity:1"':`aria-pressed="${save.who==k}"`}><b>${n}</b>${t}</button>`).join('')}</div>
  ${[['Susu',FIT,'fit'],['Kopi',KFIT,'kfit']].map(([n,F,q])=>`<h3>${n} wears</h3><div class="pick fits">${Object.keys(F).map(k=>`<button data-q="${q}" data-f="${k}" aria-pressed="${save[q]==k}"><span><b>${F[k][0]}</b><br>${F[k][1]}</span></button>`).join('')}</div>`).join('')}
  <h3>Where to?</h3><div class="pick">${Object.keys(MAP).map(k=>`<button data-m="${k}" aria-pressed="${save.map==k}"><b>${MAP[k].n}</b>${MAP[k].t}</button>`).join('')}</div>
@@ -525,7 +540,7 @@ function setup(two){const face=(w,fit)=>mk(120,124,c=>{ell(c,0,42,46,12,'#6ea955
  document.querySelectorAll('[data-w]').forEach(b=>{b.prepend(face(b.dataset.w));if(!two)b.onclick=()=>{save.who=b.dataset.w;store();setup(two)}});document.querySelectorAll('[data-f]').forEach(b=>{b.prepend(face(b.dataset.q=='fit'?'panda':'bear',b.dataset.f));b.onclick=()=>{const y=$('modal').scrollTop;save[b.dataset.q]=b.dataset.f;store();setup(two);$('modal').scrollTop=y}});document.querySelectorAll('[data-m]').forEach(b=>{b.prepend(land(b.dataset.m));b.onclick=()=>{save.map=b.dataset.m;store();setup(two)}});
  $('start').onclick=()=>newRun(save.who,two,save.map);$('cl').onclick=home}
 function levelUp(){state='level';opts=roll();sfx('level');drawLevel()}
-function drawLevel(){modal(`<h2>Level ${G.lv}</h2><p>${G.two?(G.lv%2?'Kopi':'Susu')+' picks this one.':'Pick one.'} Keys 1, 2 and 3 work too.</p><div class="cards">${opts.map((o,i)=>{const[n,d,s]=o.t=='w'?[WPN[o.k][0],o.l?GROW[o.k]:WPN[o.k][1],(o.l?`Level ${o.l+1}`:'New')+' · '+WPN[o.k][2]]:o.t=='c'?[CHM[o.k][0],CHM[o.k][1],o.l?`Level ${o.l+1}`:'New charm']:o.t=='d'?[o.d.n,o.d.t,`Duet: ${WPN[o.d.a][0]} + ${WPN[o.d.b][0]}`]:o.k=='snack'?['Snack break','Heal 40 health','']:['Loose change','10 buttons',''];return`<button class="card ${o.t=='d'?'duet':''}" data-i="${i}"><b>${n}</b><small>${s}</small><span>${d}${tip(o)}</span></button>`}).join('')}</div><div class="row"><button id="reroll" ${G.re?'':'disabled'}>Reroll (${G.re} left)</button></div>`);
+function drawLevel(){modal(`<h2>Level ${G.lv}</h2><p>${G.two?(G.lv%2?'Kopi':'Susu')+' picks this one.':'Pick one.'} Keys 1, 2 and 3 work too.</p><div class="cards">${opts.map((o,i)=>{const[n,d,s]=o.t=='w'?[WPN[o.k][0],o.l?GROW[o.k]:WPN[o.k][1],(o.l?`Level ${o.l+1}`:'New')+' · '+WPN[o.k][2]]:o.t=='c'?[CHM[o.k][0],HERO[o.k]?HERO[o.k][o.l]:CHM[o.k][1],HERO[o.k]?`Hero upgrade · level ${o.l+1}`:o.l?`Level ${o.l+1}`:'New charm']:o.t=='d'?[o.d.n,o.d.t,`Duet: ${WPN[o.d.a][0]} + ${WPN[o.d.b][0]}`]:o.k=='snack'?['Snack break','Heal 40 health','']:['Loose change','10 buttons',''];return`<button class="card ${o.t=='d'?'duet':''}" data-i="${i}"><b>${n}</b><small>${s}</small><span>${d}${tip(o)}</span></button>`}).join('')}</div><div class="row"><button id="reroll" ${G.re?'':'disabled'}>Reroll (${G.re} left)</button></div>`);
  document.querySelectorAll('.card').forEach(b=>{const o=opts[b.dataset.i];b.prepend(icon(o.k=='snack'?'cookie':o.k=='purse'?'btn':o.k));b.onclick=()=>choose(+b.dataset.i)});$('reroll').onclick=reroll}
 function reroll(){if(G.re>0){G.re--;opts=roll();drawLevel()}}
 function choose(i){const o=opts[i];if(!o||state!='level')return;if(o.t=='w')G.w[o.k]=o.l+1;else if(o.t=='c'){G.c[o.k]=o.l+1;if(o.k=='cookie'){stats();heal(20)}}else if(o.t=='d')G.duet[o.k]=1;else if(o.k=='snack')heal(40);else G.btn+=10;
@@ -540,7 +555,7 @@ function finish(){if(state=='over')return;state='over';const w=G.won,earn=G.btn+
 function home(){state='title';$('modal').hidden=true;$('hud').hidden=true;$('title').hidden=false;$('snd').textContent=save.mute?'Sound off':'Sound on';$('best').textContent=(save.best?`Longest run ${fmt(save.best)} · `:'')+`${save.buttons} buttons`+(save.wins?` · Sundays saved: ${save.wins}`:'')}
 function shop(){modal(`<h2>Cosy corner</h2><p>You have <b>${save.buttons}</b> buttons. These upgrades last for every run.</p><div class="shop">${Object.entries(HOME).map(([k,[n,d]])=>`<div><span><b>${n}</b> ${ups(k)}/5<small>${d} each level</small></span><button data-k="${k}" ${ups(k)>4||save.buttons<price(k)?'disabled':''}>${ups(k)>4?'Full':price(k)+' buttons'}</button></div>`).join('')}</div><div class="row"><button class="go" id="cl">Done</button></div>`);
  document.querySelectorAll('.shop button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,p=price(k);if(ups(k)<5&&save.buttons>=p){save.buttons-=p;save.up[k]=ups(k)+1;store();shop()}});$('cl').onclick=home}
-function help(){modal(`<h2>How to play</h2><p><b>1 player.</b> Move with WASD or the arrow keys, or drag on a touch screen. Attacks fire on their own. Your partner circles you.</p><p><b>Roll</b> (F or /, or a quick tap) dodges everything for a moment. It recharges in about two seconds.</p><p><b>Red marks</b> on the ground show where an attack will land. Get out before they fill.</p><p><b>2 players.</b> Susu moves with WASD, Kopi with the arrow keys. F rolls Susu and / rolls Kopi. On a touch screen, drag or tap on the left or right half. Each has their own health. Stand beside a fallen partner for two seconds, or use Hug, to bring them back. If both fall, the run ends.</p><p><b>Heartstring.</b> The thread between the pair cuts chores. Sweep it through the crowd.</p><p><b>Hug</b> (Space, or Enter) fills as you clear chores. It blasts everything nearby, heals 20 and wipes incoming pings.</p><p><b>Swap</b> (Q, 1 player only) changes who leads. Susu walks 12% faster; Kopi takes 25% less damage.</p><p><b>Golden baskets</b> hold upgrades, and sometimes a secret. The cheat sheet has the hints.</p><p>Trees block everyone except bosses. Esc pauses, M mutes.</p><div class="row"><button class="go" id="cl">Got it</button></div>`);$('cl').onclick=home}
+function help(){modal(`<h2>How to play</h2><p><b>1 player.</b> Move with WASD or the arrow keys, or drag on a touch screen. Attacks fire on their own. Your partner circles you, and saves you once per run when your health runs out.</p><p><b>Hero upgrades.</b> Kopi and Susu each have their own five level training in the level up cards.</p><p><b>Roll</b> (F or /, or a quick tap) dodges everything for a moment. It recharges in about two seconds.</p><p><b>Red marks</b> on the ground show where an attack will land. Get out before they fill.</p><p><b>2 players.</b> Susu moves with WASD, Kopi with the arrow keys. F rolls Susu and / rolls Kopi. On a touch screen, drag or tap on the left or right half. Each has their own health. Stand beside a fallen partner for two seconds, or use Hug, to bring them back. If both fall, the run ends.</p><p><b>Heartstring.</b> The thread between the pair cuts chores. Sweep it through the crowd.</p><p><b>Hug</b> (Space, or Enter) fills as you clear chores. It blasts everything nearby, heals 20 and wipes incoming pings.</p><p><b>Swap</b> (Q, 1 player only) changes who leads. Susu walks 12% faster; Kopi takes 25% less damage.</p><p><b>Golden baskets</b> hold upgrades, and sometimes a secret. The cheat sheet has the hints.</p><p>Trees block everyone except bosses. Esc pauses, M mutes.</p><div class="row"><button class="go" id="cl">Got it</button></div>`);$('cl').onclick=home}
 
 /* ---------- input ---------- */
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(state=='play'&&(k==' '||k=='/'||k=='enter'||k.startsWith('arrow')))e.preventDefault();keys[k]=true;if(e.repeat)return;
@@ -557,14 +572,14 @@ $('hug').onpointerdown=e=>{e.preventDefault();doHug()};$('roll').onpointerdown=e
 /* ---------- loop ---------- */
 const hv={};const set=(k,v,f)=>{if(hv[k]!==v){hv[k]=v;f(v)}};
 function hud(){set('t',fmt(G.t),v=>$('time').textContent=v);set('l','Level '+G.lv,v=>$('lv').textContent=v);set('x',(G.xp/G.need*100).toFixed(1),v=>$('xp').firstChild.style.width=Math.min(100,v)+'%');const bar=(h,n)=>h.down?n+' needs help':n+' · '+Math.ceil(h.hp)+' health',pc=v=>clamp(v*100,0,100).toFixed(1)+'%';
- set('h',G.two?pc(G.h.panda.hp/S.max/.75):pc(G.hp/S.max),v=>$('hp').style.width=v);set('w',G.two?bar(G.h.panda,'Susu'):(G.who=='panda'?'Susu':'Kopi')+' leads · '+Math.ceil(G.hp)+' health',v=>$('lead').textContent=v);
- if(G.two){set('h2',pc(G.h.bear.hp/S.max/.75),v=>$('hpb').style.width=v);set('w2',bar(G.h.bear,'Kopi'),v=>$('lead2').textContent=v)}set('r',lead().rcd>0,v=>$('roll').style.opacity=v?.5:1);set('c',`${G.kills} chores · ${G.btn} buttons`,v=>$('cnt').textContent=v);
+ set('h',G.two?pc(G.h.panda.hp/S.max/BAL.hp2):pc(G.hp/S.max),v=>$('hp').style.width=v);set('w',G.two?bar(G.h.panda,'Susu'):(G.who=='panda'?'Susu':'Kopi')+' leads · '+Math.ceil(G.hp)+' health',v=>$('lead').textContent=v);
+ if(G.two){set('h2',pc(G.h.bear.hp/S.max/BAL.hp2),v=>$('hpb').style.width=v);set('w2',bar(G.h.bear,'Kopi'),v=>$('lead2').textContent=v)}set('r',lead().rcd>0,v=>$('roll').style.opacity=v?.5:1);set('c',`${G.kills} chores · ${G.btn} buttons`,v=>$('cnt').textContent=v);
  set('g',Math.floor(G.hug),v=>{$('hug').style.setProperty('--p',v+'%');$('hug').classList.toggle('ready',v>=100)});set('b',G.boss?G.boss.b.boss:'',v=>{$('boss').hidden=!v;$('boss').firstElementChild.textContent=v});if(G.boss)set('bh',(G.boss.hp/G.boss.max*100).toFixed(1),v=>$('boss').querySelector('i').style.width=v+'%')}
 let prev=performance.now();
-function loop(now){const dt=Math.min(.05,(now-prev)/1000);prev=now;T+=dt;if(state=='play'){for(let i=0,n=dt>.025?2:1;i<n&&state=='play';i++)update(dt/n);music(dt)}if(G&&state!='title')hud();render();requestAnimationFrame(loop)}
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-prev)/1000);prev=now;T+=dt;if(state=='play'){for(let i=0,n=dt>.025?2:1;i<n&&state=='play';i++)update(dt/n);music(dt)}if(G&&state!='title')hud();render()}
 home();requestAnimationFrame(loop);
 // draw walk frames ahead of time, one per idle slice
 {const q=[];for(const w of['panda','bear'])for(const e of[0,2]){for(let i=0;i<12;i++)q.push([w,true,i,e]);for(let i=0;i<10;i++)q.push([w,false,i,e])}const warm=()=>{const a=q.shift();if(a){heroFrame(...a);setTimeout(warm,12)}};setTimeout(warm,300)}
-window.sosDebug={SPR,FX,MAP,heroFrame,icon,get G(){return G},get S(){return S},get state(){return state},update,choose,take,doRoll,sheet,setup,openBasket,home,newRun,keys,doHug,opts:()=>opts,render,save};
+window.sosDebug={BAL,FOE,SPR,FX,MAP,heroFrame,icon,get G(){return G},get S(){return S},get state(){return state},update,choose,take,doRoll,sheet,setup,openBasket,home,newRun,keys,doHug,opts:()=>opts,render,save};
 }
 </script></body></html>
