@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Save Our Sunday</title>
-<meta name="claude:search" content="Save Our Sunday is a cute roguelike survivor game (bullet heaven, horde survival) for one player or two on one keyboard. Kopi the brown bear and Susu the panda, each with a choice of outfits, defend their camping trip in a forest or jungle from swarming chores, roll past marked boss attacks, revive each other, collect upgrades, combine duets, uncover secret forms and face The Monday at eight minutes. Includes an upgrade cheat sheet. Keyboard or touch.">
+<meta name="claude:search" content="Save Our Sunday is a cute roguelike survivor game (bullet heaven, horde survival) for one player or two on one keyboard. Kopi the brown bear and Susu the panda, each with a choice of outfits, defend their camping trip in a forest or jungle from swarming chores, roll past marked boss attacks, revive each other, collect upgrades, combine duets, uncover secret forms and face The Monday at eight minutes. Includes an upgrade cheat sheet and a wardrobe of outfits to unlock. Works on PC and phone browsers, with keyboard or touch.">
+<meta name="theme-color" content="#2f6a3f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;900&display=swap">
 <style>
 :root{--cream:#fff3dc;--ink:#3b1f3f;--coral:#ff6b5e;--butter:#ffd166;--teal:#2f6a3f;--deep:#17351f}
@@ -59,6 +60,22 @@ h2{font-weight:900;font-size:34px;line-height:1.05;margin:0 0 8px}p{margin:0 0 1
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0;text-align:center}.nums b{display:block;font-size:28px;font-weight:900}
 @media(max-width:600px){.fits canvas{width:76px}.pan .fits button{font-size:14px;padding:8px;flex-direction:column;text-align:center;gap:2px}.pick b{font-size:16px!important}.sheet{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:1fr;gap:10px}.card{display:grid;grid-template-columns:60px 1fr;text-align:left;justify-items:start;gap:0 12px;padding:10px 12px}.card canvas{width:56px;height:56px;grid-row:span 3}.pan{padding:20px 18px}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}#gear{max-width:120px}}
 @media(prefers-reduced-motion:reduce){#hug.ready{animation:none}}
+/* earned outfits */
+.fits{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0 18px}
+.pan .fits button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;text-align:center;background:#fff;box-shadow:0 5px 0 #d9b98c;padding:8px 6px;font-weight:500;font-size:14px;line-height:1.25}
+.fits canvas{width:96px;max-width:100%;height:auto}.fits b{font-size:16px;font-weight:900;line-height:1.1}.fits em{font-style:normal;font-weight:900;color:#b52f3d}
+.pan .fits button[aria-pressed=true]{background:#ffe1dc;outline:4px solid var(--coral)}.pan .fits .lock{background:#efe0c4;opacity:1;box-shadow:none}.lock canvas{filter:brightness(0);opacity:.28}
+.got{display:flex;align-items:center;gap:12px;background:#fff0b8;border-radius:16px;padding:8px 14px;margin-bottom:16px}.got b{display:block;font-size:19px;font-weight:900}#gotpic{display:flex;flex:none}.got canvas{width:72px;height:auto}
+/* phones, notches, sideways play */
+html,body{overscroll-behavior:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}button{touch-action:manipulation}
+#hud{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+#acts{right:calc(16px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom))}
+.two #acts{right:auto;left:50%;transform:translateX(-50%)}
+.scr{padding:calc(20px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+@media(max-width:600px){.fits{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-6px;padding:6px 6px 10px}.pan .fits button{flex:0 0 132px;scroll-snap-align:center}#title .row{gap:9px}#title .low button{padding:11px 15px}}
+@media(max-height:500px){#title{justify-content:space-between;gap:4px;padding-block:8px}#title h1{font-size:38px;text-shadow:0 4px 0 var(--ink)}#title p{margin-top:4px;font-size:14px}#title .low{gap:7px}#title .low button{min-height:44px;padding:8px 14px;font-size:15px}#title .low .go{font-size:18px}#best{display:none}
+ .top{padding:5px 14px}#time{font-size:24px}#gear{max-width:300px;margin-top:4px}#gear span,#gear canvas{width:26px;height:26px}#hug{width:78px;height:78px;font-size:17px}#boss{top:58px}
+ .scr{padding-block:8px}.pan{padding:16px 20px}h2{font-size:26px;margin-bottom:4px}.pan p{margin-bottom:8px}.cards{margin:8px 0}.card{padding:8px}.card canvas{width:46px;height:46px}.pick canvas{max-height:90px}}
 </style></head><body>
 <canvas id="c" aria-label="Game field"></canvas>
 <div id="vig"></div>
@@ -76,7 +93,7 @@ h2{font-weight:900;font-size:34px;line-height:1.05;margin:0 0 8px}p{margin:0 0 1
  <div><h1>Save Our Sunday</h1><p>Kopi and Susu went camping. The chores came too. Last eight minutes in the wild, then send The Monday home.</p></div>
  <div class="low">
   <div class="row"><button class="go" id="p1">1 player</button><button class="go" id="p2">2 players</button></div>
-  <div class="row"><button id="sheetb">Cheat sheet</button><button id="shopb">Cosy corner</button><button id="helpb">How to play</button><button id="snd">Sound on</button></div>
+  <div class="row"><button id="wardb">Wardrobe</button><button id="sheetb">Cheat sheet</button><button id="shopb">Cosy corner</button><button id="helpb">How to play</button><button id="snd">Sound on</button><button id="fs" hidden>Full screen</button></div>
   <p id="best"></p>
  </div>
 </div>
@@ -85,12 +102,14 @@ h2{font-weight:900;font-size:34px;line-height:1.05;margin:0 0 8px}p{margin:0 0 1
 {
 const $=i=>document.getElementById(i),TAU=Math.PI*2,rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),clamp=(v,a,b)=>v<a?a:v>b?b:v,pick=a=>a[Math.random()*a.length|0];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const cv=$('c'),g=cv.getContext('2d');let W=0,H=0,Z=1,D=1;
-function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;Z=clamp(Math.min(W,H)/640,.62,1.7)}
+const TOUCH=matchMedia('(pointer:coarse)').matches||/[?&]touch\b/.test(location.search);
+CanvasRenderingContext2D.prototype.roundRect||(CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){const q=Math.min(Array.isArray(r)?r[0]:r,w/2,h/2);this.moveTo(x+q,y);this.arcTo(x+w,y,x+w,y+h,q);this.arcTo(x+w,y+h,x,y+h,q);this.arcTo(x,y+h,x,y,q);this.arcTo(x,y,x+w,y,q);this.closePath()});
+const cv=$('c'),g=cv.getContext('2d');let W=0,H=0,Z=1,D=1,Q=2,slow=0;
+function size(){D=Math.min(devicePixelRatio||1,Q);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;Z=clamp(Math.min(W,H)/640,.62,1.7)}
 addEventListener('resize',size);size();
 
 /* ---------- save ---------- */
-let save={fit:'berry',kfit:'barista',found:{},map:'forest',who:'panda',buttons:0,best:0,wins:0,up:{},mute:false};
+let save={coop:0,sets:{},fit:'berry',kfit:'barista',found:{},map:'forest',who:'panda',buttons:0,best:0,wins:0,up:{},mute:false};
 try{Object.assign(save,JSON.parse(localStorage.getItem('sos-save')||'{}'))}catch(e){}
 const store=()=>{try{localStorage.setItem('sos-save',JSON.stringify(save))}catch(e){}};
 
@@ -128,13 +147,38 @@ const feet=(c,y,gap,q,col)=>{for(const d of[-1,1])ell(c,d*gap,y,q*1.25,q,col)};
 /* heroes: drawn live so they can breathe, waddle and lean */
 const HF={},HW=112,HH=124;
 const FIT={berry:['Strawberry milk','Beret, pinafore and milk bag'],rain:['Rainy day','Yellow coat and bamboo staff']},KFIT={barista:['Barista','Beret, bow tie and apron'],ranger:['Forest ranger','Feather hat and satchel']};
+const count=()=>Object.values(save.found).filter(Boolean).length;
+// outfit sets that are earned; each one dresses both heroes
+const SETS={
+ pyj:{n:'Pyjama party',goal:'Send The Monday home once',has:()=>save.wins>0},
+ bee:{n:'Bee and honey',goal:'Win a 2 player run',has:()=>save.coop>0},
+ star:{n:'Star heroes',goal:'Find 6 secrets',has:()=>count()>=6,left:()=>`${Math.min(6,count())} of 6`}};
+Object.assign(FIT,{pyj:['Pyjama party','Lilac pyjamas and a nightcap'],bee:['Busy bee','Stripes, wings and antennae'],star:['Star hero','Violet suit and a cape']});
+Object.assign(KFIT,{pyj:['Pyjama party','Blue pyjamas and a nightcap'],bee:['Honey pot','Honey suit and a straw hat'],star:['Star hero','Blue suit and a cape']});
+function garb(c,fit,who,st,sway){const B=who=='bear',w=B?3:0,paw=B?'#a9683a':'#2f2838',[C,D,T]={pyj:B?['#8ec5ea','#5f9fd0','#fff6e0']:['#cdbaf5','#a48fd8','#fff6e0'],bee:B?['#f7b43a','#d98a1f','#fff3d0']:['#ffd042','#4a3327','#ffffff'],star:B?['#4a6fc4','#2f4c94','#ffd042']:['#9a66d6','#6d41a8','#ffd042']}[fit];
+ if(fit=='bee'&&!B)for(const d of[-1,1]){ell(c,1+d*23,1+sway*d*.4,9,12,'#e4f6ff',d*.7);ell(c,1+d*22,2+sway*d*.4,5,7.5,'#bfe4f7',d*.7)}
+ if(fit=='star'){c.beginPath();c.moveTo(-11,-6);c.quadraticCurveTo(-31,7,-29+sway,20);c.quadraticCurveTo(0,26,30+sway,20);c.quadraticCurveTo(32,7,13,-6);c.fillStyle=B?'#ff9d4a':'#f0566b';c.fill()}
+ for(const x of[-8+st,9-st]){rr(c,x-7-w/3,14,14+w*.7,11.5,5,fit=='bee'?(B?'#8a4f29':D):fit=='star'?T:D);if(fit=='pyj'){ell(c,x-2.5,15,2,3.4,T);ell(c,x+3,15,2,3.4,T)}}
+ c.beginPath();c.moveTo(-12-w,-5);c.lineTo(13+w,-5);c.quadraticCurveTo(21+w*1.6,8,20+w,18);c.quadraticCurveTo(0,24,-19-w,18);c.quadraticCurveTo(-20-w*1.6,8,-12-w,-5);c.fillStyle=C;c.fill();c.save();c.clip();
+ if(fit=='pyj'){ln(c,[1,-6,1,22],D,1.6);for(const y of[4,10,16])ell(c,1,y,1.7,1.4,T);for(const[x,y]of[[-11,3],[-15,14],[-6,17],[12,3],[16,13],[8,18]])if(B)heart(c,x,y,2.2,T);else{c.save();c.translate(x,y);c.scale(.36,.36);star(c,6,T,T);c.restore()}}
+ if(fit=='bee'&&!B){c.fillStyle=D;c.fillRect(-30,2,60,5);c.fillRect(-30,12,60,5)}
+ if(fit=='bee'&&B){c.fillStyle='#ffdf8a';c.fillRect(-30,-8,64,8);for(const[x,l]of[[-15,6],[-6,2],[4,7],[14,3],[21,6]])ell(c,x,-1,4.6,l+1,'#ffdf8a');rr(c,-9,7,21,9.5,3,T);heart(c,1.5,11.4,3,'#f0566b')}
+ if(fit=='star'){c.fillStyle=T;c.fillRect(-32,10.5,66,3.4);rr(c,-2.4,9.4,7.4,5.6,1.6,'#fff3c4');c.save();c.translate(1,3);c.scale(1,.82);star(c,4,'#fff3c4',T);c.restore()}
+ c.restore();
+ for(const d of[-1,1]){const x=1+d*(15+w),X=1+d*(20.5+w),y=11-sway*.45*d;ln(c,[x,3,X,y],C,9.6+w*.4);if(fit!='bee')ln(c,[X-d*4.4,y+.6,X+d*3.6,y-3.4],T,2);ell(c,X+d*.6,y+2.6,4.8+w*.3,3.9,paw)}
+ if(fit=='pyj')ln(c,[-10,-4,1,1.5,12,-4],T,3);if(fit=='star')ln(c,[-11,-4.4,13,-4.4],T,3)}
+function topper(c,fit,who,sway){const B=who=='bear';
+ if(fit=='pyj'){const C=B?'#8ec5ea':'#cdbaf5',D=B?'#5f9fd0':'#a48fd8';c.beginPath();c.moveTo(-21,2);c.bezierCurveTo(-20,-25,12,-32,31,-11+sway*.4);c.quadraticCurveTo(19,-14,21,2);c.quadraticCurveTo(0,8,-21,2);c.fillStyle=C;c.fill();ln(c,[-9,-14,-3,-5],D,2.6);ln(c,[4,-20,9,-8],D,2.6);c.beginPath();c.moveTo(-20,1.5);c.quadraticCurveTo(0,8,20,1.5);c.strokeStyle='#fff6e0';c.lineWidth=6;c.lineCap='round';c.stroke();ell(c,32,-8+sway*.4,5.6,5.6,'#fff6e0')}
+ if(fit=='bee'&&!B){for(const d of[-1,1]){c.beginPath();c.moveTo(d*8,0);c.quadraticCurveTo(d*7,-13,d*15,-19+sway*d*.3);c.strokeStyle='#4a3327';c.lineWidth=3;c.stroke();ell(c,d*15.5,-20+sway*d*.3,4.4,4.4,'#ffd042')}c.beginPath();c.moveTo(-21,3);c.quadraticCurveTo(0,-7,21,3);c.strokeStyle='#4a3327';c.lineWidth=4.4;c.stroke()}
+ if(fit=='bee'&&B){ell(c,0,1,29,6.4,'#d9a441');ell(c,0,-.6,27,5,'#f4cf74');rr(c,-13,-14,26,14,[11,11,3,3],'#f4cf74');for(const y of[-10,-6])ln(c,[-10,y,10,y],'#e0b250',1.4);rr(c,-13,-4.6,26,4.4,1,'#f0566b');ell(c,10,-17,5,3.8,'#ffd042');ln(c,[9,-20,9,-14],'#4a3327',1.8);ln(c,[12,-19.6,12,-14.4],'#4a3327',1.8);ell(c,8,-22,3,2.2,'#e4f6ff',-.5)}
+ if(fit=='star'){c.beginPath();c.moveTo(-23,5);c.quadraticCurveTo(0,-6,23,5);c.strokeStyle='#d99a1f';c.lineWidth=5.4;c.stroke();c.strokeStyle='#ffd042';c.lineWidth=3;c.stroke();c.save();c.translate(0,-6);star(c,8,'#fff3c4','#ffc21f');c.restore();ell(c,0,-5.6,2.4,2.4,B?'#4a9be8':'#f0566b')}}
 function heroArt(c,who,ph,mv,eyes,fit){ // ph runs 0..1 through one loop
  const a=ph*TAU,st=mv?Math.sin(a)*5.5:0,bob=mv?0:Math.sin(a)*.9,sway=Math.sin(a)*(mv?4:2),K='#2f2838';c.translate(0,18);
  const face=(xs,y,q,iris)=>{for(const x of xs){if(eyes==1)ln(c,[x-q*.9,y+1,x+q*.9,y+1],K,2.4);else if(eyes==2){c.beginPath();c.arc(x,y+2,q*.95,Math.PI*1.1,Math.PI*1.9);c.strokeStyle=K;c.lineWidth=2.8;c.lineCap='round';c.stroke()}else eye(c,x,y,q,iris)}};
  if(who=='panda'&&fit!='rain'){ // Susu: strawberry beret, sky pinafore, striped shirt, milk bottle bag
   const W='#fffaf2',BL='#7dbdf0',BD='#5a9bd8',R='#f0566b',P='#ff9db4';
   c.save();c.translate(0,24);c.scale(1,1.26);c.translate(0,-24);
-  for(const x of[-7+st,8-st]){rr(c,x-5.5,11,11,10,4,K);rr(c,x-5.5,15,11,4,1.5,W);rr(c,x-6.5,18,14,7.5,4,R);ell(c,x+3,20,1.5,1.2,'#ffd0d6')}
+  if(SETS[fit])garb(c,fit,who,st,sway);else{for(const x of[-7+st,8-st]){rr(c,x-5.5,11,11,10,4,K);rr(c,x-5.5,15,11,4,1.5,W);rr(c,x-6.5,18,14,7.5,4,R);ell(c,x+3,20,1.5,1.2,'#ffd0d6')}
   // shirt, then flared pinafore with a scalloped hem
   c.beginPath();c.moveTo(-11,-5);c.lineTo(13,-5);c.quadraticCurveTo(17,4,15,10);c.lineTo(-13,10);c.quadraticCurveTo(-15,4,-11,-5);c.fillStyle='#ffa9bd';c.fill();for(const y of[-2,2,6])ln(c,[-12,y,14,y],W,1.7);
   c.beginPath();c.moveTo(-9,2);c.lineTo(11,2);c.lineTo(13,8);c.quadraticCurveTo(20,13,22+sway*.3,18);c.lineTo(-20+sway*.3,18);c.quadraticCurveTo(-17,13,-11,8);c.closePath();c.fillStyle=BL;c.fill();
@@ -146,7 +190,7 @@ function heroArt(c,who,ph,mv,eyes,fit){ // ph runs 0..1 through one loop
   ln(c,[-14,4,-19,11+sway*.45],K,7);ln(c,[16,4,22,8-sway*.45],K,7);ell(c,-19.5,11.8+sway*.45,4.6,4,K);ell(c,22.5,8-sway*.45,4.6,4,K);
   for(const[x,y]of[[-14,2],[16,2]]){ell(c,x,y,6.4,5.4,'#ffa9bd');ln(c,[x-4.6,y+1,x+4.6,y+1],W,1.7);ln(c,[x-3.4,y+4,x+3.4,y+4],W,1.4)}
   // neckerchief
-  c.beginPath();c.moveTo(-14,-5);c.lineTo(17,-5);c.quadraticCurveTo(12,1,1.5,1.4);c.quadraticCurveTo(-9,1,-14,-5);c.fillStyle=R;c.fill();for(const d of[-1,1])leaf0(c,1.5,.6,9,2.6,Math.PI/2-d*.55,'#d9405a');ell(c,1.5,.8,2.4,2,'#ff8296');c.restore();
+  c.beginPath();c.moveTo(-14,-5);c.lineTo(17,-5);c.quadraticCurveTo(12,1,1.5,1.4);c.quadraticCurveTo(-9,1,-14,-5);c.fillStyle=R;c.fill();for(const d of[-1,1])leaf0(c,1.5,.6,9,2.6,Math.PI/2-d*.55,'#d9405a');ell(c,1.5,.8,2.4,2,'#ff8296');}c.restore();
   c.save();c.translate(0,-11);c.scale(.86,.86);c.translate(0,3);
   for(const x of[-21,23]){ell(c,x,-36+bob,9.6,9.6,K);ell(c,x,-35+bob,5.2,5.4,'#6a5a78')}
   // head: wide soft cheeks
@@ -158,8 +202,8 @@ function heroArt(c,who,ph,mv,eyes,fit){ // ph runs 0..1 through one loop
   ell(c,2,-9.5+bob,2.9,2,K);
   if(eyes==2){c.beginPath();c.arc(2,-6.2+bob,4,0,Math.PI);c.closePath();c.fillStyle='#8f2f47';c.fill();ell(c,2,-3.6+bob,2.3,1.2,'#ff8fa6')}else wmouth(c,2,-6.2+bob,2.4);
   // strawberry beret
-  c.save();c.translate(-1,-41+bob);c.rotate(-.12);c.scale(.8,.86);c.beginPath();c.moveTo(-23,2);c.bezierCurveTo(-28,-12,-13,-19,1,-19);c.bezierCurveTo(17,-19,29,-11,23,2);c.quadraticCurveTo(0,9,-23,2);c.fillStyle=R;c.fill();c.beginPath();c.moveTo(-21,1.5);c.quadraticCurveTo(0,8,21,1.5);c.strokeStyle='#c93a55';c.lineWidth=3.4;c.stroke();
-  for(const[x,y]of[[-16,-6],[-8,-1],[-5,-10],[4,-4],[9,-11],[14,-3],[19,-7]])ell(c,x,y,1.1,1.8,'#ffe3a0');for(let i=0;i<5;i++)leaf0(c,1,-17,11,2.7,-.1+i*.84,'#7cc24e');ln(c,[1,-18,3+sway*.2,-23],'#5c9f3c',2.8);c.restore();c.restore();
+  c.save();c.translate(-1,-41+bob);c.rotate(-.12);c.scale(.8,.86);if(SETS[fit])topper(c,fit,who,sway);else{c.beginPath();c.moveTo(-23,2);c.bezierCurveTo(-28,-12,-13,-19,1,-19);c.bezierCurveTo(17,-19,29,-11,23,2);c.quadraticCurveTo(0,9,-23,2);c.fillStyle=R;c.fill();c.beginPath();c.moveTo(-21,1.5);c.quadraticCurveTo(0,8,21,1.5);c.strokeStyle='#c93a55';c.lineWidth=3.4;c.stroke();
+  for(const[x,y]of[[-16,-6],[-8,-1],[-5,-10],[4,-4],[9,-11],[14,-3],[19,-7]])ell(c,x,y,1.1,1.8,'#ffe3a0');for(let i=0;i<5;i++)leaf0(c,1,-17,11,2.7,-.1+i*.84,'#7cc24e');ln(c,[1,-18,3+sway*.2,-23],'#5c9f3c',2.8);}c.restore();c.restore();
  }else if(who=='panda'){ // Susu: raincoat hood up, ears poking through, bamboo staff
   const Y='#ffd042',YD='#eba825',W='#fffaf2';
   c.save();c.translate(0,24);c.scale(1,1.26);c.translate(0,-24);rr(c,-23,-3,14,20,6,'#e0705a');rr(c,-23,4,14,4,2,'#fff0d2');
@@ -181,7 +225,7 @@ function heroArt(c,who,ph,mv,eyes,fit){ // ph runs 0..1 through one loop
   ln(c,[14,5,22,8],Y,9);ell(c,24.5,8,4.8,4.8,K);
  }else{ // Kopi: ranger hat between round ears, checked vest, satchel
   const A='#a9683a',D='#8a4f29',C='#f3cd94',V='#e0524a',VD='#b43643',br=fit!='ranger',SH='#fff3df',AP='#2f6b58',AD='#23513f',CB='#7a4a2c';
-  c.save();c.translate(0,24);c.scale(1,1.26);c.translate(0,-24);for(const x of[-9+st,9-st]){rr(c,x-8,14,16,12,6,D);ell(c,x+1,23,5,2.4,C)}
+  c.save();c.translate(0,24);c.scale(1,1.26);c.translate(0,-24);if(SETS[fit])garb(c,fit,who,st,sway);else{for(const x of[-9+st,9-st]){rr(c,x-8,14,16,12,6,D);ell(c,x+1,23,5,2.4,C)}
   c.beginPath();c.moveTo(-14,-5);c.lineTo(15,-5);c.quadraticCurveTo(28,8,22,18);c.quadraticCurveTo(0,25,-21,18);c.quadraticCurveTo(-27,8,-14,-5);c.fillStyle=A;c.fill();
   if(br){c.save();c.clip();c.fillStyle=SH;c.fillRect(-32,-8,66,25);
    // apron: bib, straps, waist tie, pocket with a cup badge
@@ -189,12 +233,12 @@ function heroArt(c,who,ph,mv,eyes,fit){ // ph runs 0..1 through one loop
    rr(c,-3.6,3,8.4,5.4,2.4,SH);c.beginPath();c.arc(5.2,5.2,2,-1.4,1.4);c.strokeStyle=SH;c.lineWidth=1.4;c.stroke();heart(c,.6,5.5,1.5,'#e0524a');c.restore()}else{c.save();c.clip();c.fillStyle=V;c.fillRect(-30,-8,60,23);for(const x of[-18,-9,14,22])ln(c,[x,-8,x,15],VD,2.6);for(const y of[1,9])ln(c,[-30,y,30,y],VD,2.6);ell(c,2,14,8.5,20,C);ln(c,[-16,-6,17,13],'#6b3f20',3.4);c.restore();}
   if(!br){rr(c,13,8,14,11,4,'#6b3f20');rr(c,13,8,14,5,3,'#8c5830');ell(c,20,13,1.8,1.8,'#ffd042');}
   ln(c,[-19,3,-23,11+sway*.5],A,10.5);ln(c,[20,3,25,9-sway*.5],A,10.5);if(br){ln(c,[-17,1,-19.5,4.5+sway*.25],SH,11.5);ln(c,[18,1,20.5,3.8-sway*.25],SH,11.5);ln(c,[-24.6,5.4+sway*.25,-16,8.6+sway*.25],'#e2cba6',2.6);ln(c,[17,8.2-sway*.25,25.6,4.6-sway*.25],'#e2cba6',2.6);for(const d of[-1,1]){c.beginPath();c.moveTo(2,-2.4);c.lineTo(2+d*7.5,-5.6);c.lineTo(2+d*7.5,1.2);c.closePath();c.fillStyle='#e0524a';c.fill()}ell(c,2,-2.3,2,1.9,VD)}else{ln(c,[-17,1,-20.5,6+sway*.25],V,11);ln(c,[18,1,21.5,5-sway*.25],V,11);ln(c,[-25,5+sway*.25,-17,10+sway*.25],VD,2.2);ln(c,[18,10-sway*.25,26,5-sway*.25],VD,2.2);}
-  c.restore();c.save();c.translate(0,-11);c.scale(.83,.83);c.translate(0,3);for(const x of[-22,23]){ell(c,x,-38+bob,9.5,9.5,A);ell(c,x,-37+bob,5.4,5.4,C)}
+  }c.restore();c.save();c.translate(0,-11);c.scale(.83,.83);c.translate(0,3);for(const x of[-22,23]){ell(c,x,-38+bob,9.5,9.5,A);ell(c,x,-37+bob,5.4,5.4,C)}
   c.beginPath();c.moveTo(-31,-15+bob);c.bezierCurveTo(-31,-41+bob,-17,-45+bob,1,-45+bob);c.bezierCurveTo(19,-45+bob,33,-41+bob,33,-15+bob);c.bezierCurveTo(30,5+bob,-28,5+bob,-31,-15+bob);c.fillStyle=A;c.fill();
   ell(c,4,-9+bob,13.5,9.8,C);ell(c,4,-14+bob,4.6,3.3,K);ell(c,2.8,-15.2+bob,1.5,.9,'#8b7c98');wmouth(c,4,-9.5+bob,2.7);
   face([-10.5,18],-18+bob,5.9,'#9a5a2c');for(const x of[-18,25])ell(c,x,-8.5+bob,3.8,2.1,'#cf8058');
   for(const[x,d]of[[-11,-1],[18.5,1]])ln(c,[x-2.5,-28.5+bob+(d<0?.8:0),x+2.5,-28.5+bob+(d>0?.8:0)],D,2.6);
-  c.save();c.translate(1,-43+bob);c.rotate(-.09);if(br){c.beginPath();c.moveTo(-21,1);c.bezierCurveTo(-30,-9,-15,-17,0,-17);c.bezierCurveTo(18,-17,31,-9,21,1);c.quadraticCurveTo(0,6,-21,1);c.fillStyle=CB;c.fill();ell(c,-7,-10.5,9,3,'#96623d',-.2);c.beginPath();c.moveTo(-20,.8);c.quadraticCurveTo(0,6,20,.8);c.strokeStyle='#573118';c.lineWidth=3.6;c.stroke();ln(c,[0,-17,2.5,-21],'#573118',3);ell(c,12,-7,3.4,4.6,'#f3cd94',.4);ln(c,[11,-10,13,-4],'#a8713c',1.2)}else{ell(c,0,0,22,5.4,'#6b7a35');ell(c,0,-1.4,20,4,'#8a9c48');rr(c,-12.5,-15,25,15,[10,10,3,3],'#8a9c48');rr(c,-12.5,-5.5,25,4.6,1,'#ffd042');ell(c,-3,-14,5,1.6,'#6b7a35');leaf0(c,9,-3,15,3.6,-1.1+sway*.03,'#ff8a5c');}c.restore();c.restore();
+  c.save();c.translate(1,-43+bob);c.rotate(-.09);if(SETS[fit])topper(c,fit,who,sway);else if(br){c.beginPath();c.moveTo(-21,1);c.bezierCurveTo(-30,-9,-15,-17,0,-17);c.bezierCurveTo(18,-17,31,-9,21,1);c.quadraticCurveTo(0,6,-21,1);c.fillStyle=CB;c.fill();ell(c,-7,-10.5,9,3,'#96623d',-.2);c.beginPath();c.moveTo(-20,.8);c.quadraticCurveTo(0,6,20,.8);c.strokeStyle='#573118';c.lineWidth=3.6;c.stroke();ln(c,[0,-17,2.5,-21],'#573118',3);ell(c,12,-7,3.4,4.6,'#f3cd94',.4);ln(c,[11,-10,13,-4],'#a8713c',1.2)}else{ell(c,0,0,22,5.4,'#6b7a35');ell(c,0,-1.4,20,4,'#8a9c48');rr(c,-12.5,-15,25,15,[10,10,3,3],'#8a9c48');rr(c,-12.5,-5.5,25,4.6,1,'#ffd042');ell(c,-3,-14,5,1.6,'#6b7a35');leaf0(c,9,-3,15,3.6,-1.1+sway*.03,'#ff8a5c');}c.restore();c.restore();
  }}
 function leaf0(c,x,y,l,w,a,col){c.save();c.translate(x,y);c.rotate(a);c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(l*.5,-w*1.7,l,0);c.quadraticCurveTo(l*.5,w*1.7,0,0);c.fillStyle=col;c.fill();c.restore()}
 function heroFrame(who,mv,i,eyes,fit){fit=fit||(who=='panda'?save.fit:save.kfit);const n=mv?12:10,key=who+mv+i+eyes+fit;return HF[key]||(HF[key]=mf(HW,HH,c=>heroArt(c,who,i/n,mv,eyes,fit),2,INK,3))}
@@ -332,8 +376,8 @@ let G=null,state='title',T=0;const keys={},joys=[0,1].map(()=>({on:false,x:0,y:0
 const END=480;
 function newRun(who=save.who,two=false,map=save.map){
  const ra=rnd(TAU);G={two,map,ring:{x:Math.cos(ra)*880,y:Math.sin(ra)*880},moon:0,evo:{},basket:0,goldT:150,t:0,hp:100+12*ups('hp'),lv:1,xp:0,need:6,kills:0,btn:0,who:two?'panda':who,h:{panda:mkH(-60),bear:mkH(60)},foes:[],shots:[],bad:[],gems:[],fx:[],txt:[],zones:[],w:{string:1,kopi:1,susu:1},pud:[],warn:[],waves:[],latte:0,ptick:0,say:null,chat:1.2,love:0,hi:0,c:{},duet:{},cd:{},hug:0,hugging:0,spawn:0,boss:null,bossN:0,shake:0,ang:0,pend:0,re:2+ups('re'),fd:[1,0],cam:{x:0,y:0},won:false,tick:0,stick:0};
- $('swap').hidden=$('roll').hidden=two;$('hp2').hidden=!two;document.activeElement?.blur();
- stats();state='play';$('title').hidden=true;$('modal').hidden=true;$('hud').hidden=false;gear();audio();note(0,-100,two?'Susu: WASD, F rolls   Kopi: arrows, / rolls':'Roll: F   Swap: Q   Hug: Space','#fff3dc',4)}
+ document.body.classList.toggle('two',two);for(const k in HF)if(!k.endsWith(save.fit)&&!k.endsWith(save.kfit))delete HF[k];$('swap').hidden=$('roll').hidden=two;$('hp2').hidden=!two;document.activeElement?.blur();
+ stats();state='play';$('title').hidden=true;$('modal').hidden=true;$('hud').hidden=false;gear();audio();note(0,-100,TOUCH?(two?'Left side: Susu   Right side: Kopi':'Drag to move   Tap to roll'):two?'Susu: WASD, F rolls   Kopi: arrows, / rolls':'Roll: F   Swap: Q   Hug: Space','#fff3dc',4)}
 const mkH=x=>({x,y:0,f:x>0?-1:1,mv:false,inv:0,hp:(100+12*ups('hp'))*BAL.hp2,down:false,rv:0,roll:0,rcd:0,dx:x>0?-1:1,dy:0});
 let S={};
 function stats(){const c=G.c,n=k=>c[k]|0;S={dmg:(G.moon?1.25:1)*(1+.12*n('sauce'))*(1+.06*ups('dmg')),cd:.92**n('coffee'),area:(1+.1*n('duvet'))*(G.moon?1.15:1),sp:165*(1+.08*n('slip'))*(1+.03*ups('spd')),mag:95*(1+.3*n('pocket'))*(1+.15*ups('mag')),max:100+12*ups('hp')+20*n('cookie')+6*n('kopiT'),reg:.5*n('tea')}}
@@ -363,7 +407,7 @@ function die(e){e.dead=true;G.kills++;if(!G.hugging)G.hug=Math.min(100,G.hug+(e.
  if(e.gold||e.k=='heap'||e.k=='snooze')drop(e.x,e.y,'basket');if(Math.random()<.035)drop(e.x,e.y,'btn',1);if(Math.random()<.008)drop(e.x,e.y,'cookie');
  if(e.b.boss){for(let i=0;i<12;i++)drop(e.x+rnd(-90,90),e.y+rnd(-90,90),'btn',1);drop(e.x,e.y,'cookie');G.boss=null;G.shake=.5;if(e.k=='monday'){G.won=true;finish()}}}
 function blast(x,y,r,d,o={}){for(const e of G.foes){const q=Math.hypot(e.x-x,e.y-y);if(q<r+e.r){const k=(o.kb||0)/(q||1);hurt(e,d,(e.x-x)*k,(e.y-y)*k,1);if(o.slow)e.slow=o.slow}}}
-function ouch(h,d){if(h.down||h.inv>0||G.hugging||state!='play')return;const me=h==lead();if(!me&&!G.two)d*=.5;if(G.two?h==G.h.bear:G.who=='bear')d*=.75-.03*tl('bear');h.inv=.55;G.shake=Math.max(G.shake,.18);puff(h.x,h.y,'#ff6b5e',5);sfx('hurt',.15);
+function ouch(h,d){if(h.down||h.inv>0||G.hugging||state!='play')return;const me=h==lead();if(!me&&!G.two)d*=.5;if(G.two?h==G.h.bear:G.who=='bear')d*=.75-.03*tl('bear');h.inv=.55;G.shake=Math.max(G.shake,.18);if(TOUCH&&!save.mute&&!calm)navigator.vibrate?.(25);puff(h.x,h.y,'#ff6b5e',5);sfx('hurt',.15);
  if(!G.two){G.hp-=d;if(G.hp<=0){if(G.wind){G.hp=0;finish();return}
   G.wind=1;G.hp=S.max*.4;G.h.panda.inv=G.h.bear.inv=2.2;G.bad.length=0;blast(h.x,h.y,280*S.area,40+G.lv*4,{kb:420,slow:1.5});ring(h.x,h.y,280*S.area,'#ff8fb0',.6);note(h.x,h.y-95,nm(mate())+' catches you!','#ffb3c8',2.4);say(mate(),'save');sfx('hug')}return}
  h.hp-=d;if(h.hp>0)return low();h.hp=0;h.down=true;h.rv=0;h.roll=0;if(G.h.panda.down&&G.h.bear.down){G.hp=0;return finish()}low();note(h.x,h.y-80,nm(h)+' is down! Stay close to help','#ffd166',2.6);sfx('bad')}
@@ -531,31 +575,39 @@ function sheet(back,spoil=false){const cell=(ic,b,e,t,c='')=>`<div class="${c}">
  <h3>Secrets: ${nf} of 11 found</h3><p>Raise an attack to level 5, carry the right charm, then open a golden basket. Golden chores and the first two bosses drop them.</p><div class="sheet">${Object.keys(SECRET).map(k=>sec(k,SECRET[k],'evo:'+k,WPN[k][0]+' 5 + '+CHM[SECRET[k].c][0]+(SECRET[k].q?' '+SECRET[k].q:''))).join('')}${sec('latte',LATTE,'latte','Coffee splash 4 + Milk toss 4')}${sec('moon',MOON,'moon','Hug inside the blue toadstool ring')}</div>
  <div class="row pin"><button class="go" id="cl">Back</button><button id="spo">${spoil?'Hide spoilers':'Show spoilers'}</button></div>`);
  document.querySelectorAll('[data-ic]').forEach(e=>e.replaceWith(icon(e.dataset.ic)));$('cl').onclick=back;$('spo').onclick=()=>{const y=$('modal').scrollTop;sheet(back,!spoil);$('modal').scrollTop=y}}
-function setup(two){const face=(w,fit)=>mk(120,124,c=>{ell(c,0,42,46,12,'#6ea955');hero(c,w,-3,22,1.1,1,false,1,{fit})}),land=m=>mk(190,110,c=>{const M=MAP[m];c.fillStyle=M.sun;c.fillRect(-95,-55,190,110);ell(c,0,60,130,42,M.sh);const p=(q,x,y,k)=>c.drawImage(q,x-q.w*k/2,y-q.h*k,q.w*k,q.h*k);p(M.trees[0],-52,42,.42);p(M.trees[1],48,40,.42);p(M.deco[0],0,46,.7)});
- modal(`<h2>${two?'2 players':'1 player'}</h2>${two?'<p>One keyboard, a health bar each, and the heartstring runs between you. If one of you falls, the other stands close to hug them back up. On a tablet, each player drags on their own half and taps to roll.</p>':'<p>Your partner fights beside you, saves you once per run, and you can swap at any time.</p>'}
- <div class="pick" id="whos">${[['panda','Susu',two?'Player 1: WASD, F to roll':'Walks 12% faster'],['bear','Kopi',two?'Player 2: arrows, / to roll':'Takes 25% less damage']].map(([k,n,t])=>`<button data-w="${k}" ${two?'disabled style="opacity:1"':`aria-pressed="${save.who==k}"`}><b>${n}</b>${t}</button>`).join('')}</div>
- ${[['Susu',FIT,'fit'],['Kopi',KFIT,'kfit']].map(([n,F,q])=>`<h3>${n} wears</h3><div class="pick fits">${Object.keys(F).map(k=>`<button data-q="${q}" data-f="${k}" aria-pressed="${save[q]==k}"><span><b>${F[k][0]}</b><br>${F[k][1]}</span></button>`).join('')}</div>`).join('')}
+const face=(w,fit)=>mk(120,124,c=>{ell(c,0,42,46,12,'#6ea955');hero(c,w,-3,22,1.1,1,false,1,{fit})});
+const fresh=()=>Object.keys(SETS).filter(k=>SETS[k].has()&&!save.sets[k]);
+function wardrobe(back){const nw=fresh();for(const k of nw)save.sets[k]=1;store();
+ const row=(n,F,q,w)=>`<h3>${n}</h3><div class="fits">${Object.keys(F).map(k=>{const T=SETS[k],ok=!T||T.has();return`<button data-q="${q}" data-w="${w}" data-f="${k}" ${ok?`aria-pressed="${save[q]==k}"`:'disabled class="lock"'}><b>${ok?F[k][0]:'Locked'}</b><span>${ok?(nw.includes(k)?'<em>New!</em> ':'')+F[k][1]:T.goal+(T.left?' ('+T.left()+')':'')}</span></button>`}).join('')}</div>`;
+ modal(`<h2>Wardrobe</h2><p>Earn outfits by playing. They change how you look, not how strong you are.</p>${row('Susu',FIT,'fit','panda')}${row('Kopi',KFIT,'kfit','bear')}<div class="row pin"><button class="go" id="cl">Done</button><button id="match">Matching outfits</button></div>`);
+ const keep=()=>{const y=$('modal').scrollTop,x=[...document.querySelectorAll('.fits')].map(e=>e.scrollLeft);wardrobe(back);$('modal').scrollTop=y;document.querySelectorAll('.fits').forEach((e,i)=>e.scrollLeft=x[i])};
+ document.querySelectorAll('[data-f]').forEach(b=>{b.prepend(face(b.dataset.w,b.dataset.f));b.onclick=()=>{save[b.dataset.q]=b.dataset.f;store();keep()}});
+ $('match').onclick=()=>{const P=[['berry','barista'],['rain','ranger'],...Object.keys(SETS).filter(k=>SETS[k].has()).map(k=>[k,k])],i=P.findIndex(p=>p[0]==save.fit&&p[1]==save.kfit);[save.fit,save.kfit]=P[(i+1)%P.length];store();keep()};$('cl').onclick=back}
+function setup(two){const land=m=>mk(190,110,c=>{const M=MAP[m];c.fillStyle=M.sun;c.fillRect(-95,-55,190,110);ell(c,0,60,130,42,M.sh);const p=(q,x,y,k)=>c.drawImage(q,x-q.w*k/2,y-q.h*k,q.w*k,q.h*k);p(M.trees[0],-52,42,.42);p(M.trees[1],48,40,.42);p(M.deco[0],0,46,.7)});
+ modal(`<h2>${two?'2 players':'1 player'}</h2>${two?`<p>${TOUCH?'Share one screen: each player drags on their own half and taps it to roll. Turn your phone sideways for more room.':'Share one keyboard.'} You each have a health bar, and the heartstring runs between you. If one of you falls, the other stands close to hug them back up.</p>`:'<p>Your partner fights beside you, saves you once per run, and you can swap at any time.</p>'}
+ <div class="pick" id="whos">${[['panda','Susu',two?TOUCH?'Left half of the screen':'Player 1: WASD, F to roll':'Walks 12% faster'],['bear','Kopi',two?TOUCH?'Right half of the screen':'Player 2: arrows, / to roll':'Takes 25% less damage']].map(([k,n,t])=>`<button data-w="${k}" ${two?'disabled style="opacity:1"':`aria-pressed="${save.who==k}"`}><b>${n}</b>${t}</button>`).join('')}</div>
+ <div class="row" style="margin-bottom:14px"><button id="toward">Change outfits</button></div>
  <h3>Where to?</h3><div class="pick">${Object.keys(MAP).map(k=>`<button data-m="${k}" aria-pressed="${save.map==k}"><b>${MAP[k].n}</b>${MAP[k].t}</button>`).join('')}</div>
  <div class="row pin"><button class="go" id="start">Start</button><button id="cl">Back</button></div>`);
- document.querySelectorAll('[data-w]').forEach(b=>{b.prepend(face(b.dataset.w));if(!two)b.onclick=()=>{save.who=b.dataset.w;store();setup(two)}});document.querySelectorAll('[data-f]').forEach(b=>{b.prepend(face(b.dataset.q=='fit'?'panda':'bear',b.dataset.f));b.onclick=()=>{const y=$('modal').scrollTop;save[b.dataset.q]=b.dataset.f;store();setup(two);$('modal').scrollTop=y}});document.querySelectorAll('[data-m]').forEach(b=>{b.prepend(land(b.dataset.m));b.onclick=()=>{save.map=b.dataset.m;store();setup(two)}});
+ document.querySelectorAll('[data-w]').forEach(b=>{b.prepend(face(b.dataset.w));if(!two)b.onclick=()=>{save.who=b.dataset.w;store();setup(two)}});$('toward').onclick=()=>wardrobe(()=>setup(two));document.querySelectorAll('[data-m]').forEach(b=>{b.prepend(land(b.dataset.m));b.onclick=()=>{save.map=b.dataset.m;store();setup(two)}});
  $('start').onclick=()=>newRun(save.who,two,save.map);$('cl').onclick=home}
 function levelUp(){state='level';opts=roll();sfx('level');drawLevel()}
-function drawLevel(){modal(`<h2>Level ${G.lv}</h2><p>${G.two?(G.lv%2?'Kopi':'Susu')+' picks this one.':'Pick one.'} Keys 1, 2 and 3 work too.</p><div class="cards">${opts.map((o,i)=>{const[n,d,s]=o.t=='w'?[WPN[o.k][0],o.l?GROW[o.k]:WPN[o.k][1],(o.l?`Level ${o.l+1}`:'New')+' · '+WPN[o.k][2]]:o.t=='c'?[CHM[o.k][0],HERO[o.k]?HERO[o.k][o.l]:CHM[o.k][1],HERO[o.k]?`Hero upgrade · level ${o.l+1}`:o.l?`Level ${o.l+1}`:'New charm']:o.t=='d'?[o.d.n,o.d.t,`Duet: ${WPN[o.d.a][0]} + ${WPN[o.d.b][0]}`]:o.k=='snack'?['Snack break','Heal 40 health','']:['Loose change','10 buttons',''];return`<button class="card ${o.t=='d'?'duet':''}" data-i="${i}"><b>${n}</b><small>${s}</small><span>${d}${tip(o)}</span></button>`}).join('')}</div><div class="row"><button id="reroll" ${G.re?'':'disabled'}>Reroll (${G.re} left)</button></div>`);
+function drawLevel(){modal(`<h2>Level ${G.lv}</h2><p>${G.two?(G.lv%2?'Kopi':'Susu')+' picks this one.':'Pick one.'}${TOUCH?'':' Keys 1, 2 and 3 work too.'}</p><div class="cards">${opts.map((o,i)=>{const[n,d,s]=o.t=='w'?[WPN[o.k][0],o.l?GROW[o.k]:WPN[o.k][1],(o.l?`Level ${o.l+1}`:'New')+' · '+WPN[o.k][2]]:o.t=='c'?[CHM[o.k][0],HERO[o.k]?HERO[o.k][o.l]:CHM[o.k][1],HERO[o.k]?`Hero upgrade · level ${o.l+1}`:o.l?`Level ${o.l+1}`:'New charm']:o.t=='d'?[o.d.n,o.d.t,`Duet: ${WPN[o.d.a][0]} + ${WPN[o.d.b][0]}`]:o.k=='snack'?['Snack break','Heal 40 health','']:['Loose change','10 buttons',''];return`<button class="card ${o.t=='d'?'duet':''}" data-i="${i}"><b>${n}</b><small>${s}</small><span>${d}${tip(o)}</span></button>`}).join('')}</div><div class="row"><button id="reroll" ${G.re?'':'disabled'}>Reroll (${G.re} left)</button></div>`);
  document.querySelectorAll('.card').forEach(b=>{const o=opts[b.dataset.i];b.prepend(icon(o.k=='snack'?'cookie':o.k=='purse'?'btn':o.k));b.onclick=()=>choose(+b.dataset.i)});$('reroll').onclick=reroll}
 function reroll(){if(G.re>0){G.re--;opts=roll();drawLevel()}}
 function choose(i){const o=opts[i];if(!o||state!='level')return;if(o.t=='w')G.w[o.k]=o.l+1;else if(o.t=='c'){G.c[o.k]=o.l+1;if(o.k=='cookie'){stats();heal(20)}}else if(o.t=='d')G.duet[o.k]=1;else if(o.k=='snack')heal(40);else G.btn+=10;
  stats();gear();G.pend--;if(G.pend>0)return levelUp();$('modal').hidden=true;state='play'}
 function pause(){if(state!='play')return;state='pause';pauseUI()}
 function pauseUI(){modal(`<h2>Paused</h2><p>The chores will wait. ${DUET.map(d=>G.duet[d.id]?d.n+' is active.':'').join(' ')}</p><div class="row"><button class="go" id="res">Keep going</button><button id="psh">Cheat sheet</button><button id="msnd">${save.mute?'Sound off':'Sound on'}</button><button id="quit">End run</button></div>`);$('res').onclick=resume;$('psh').onclick=()=>sheet(pauseUI);$('msnd').onclick=()=>{mute();$('msnd').textContent=save.mute?'Sound off':'Sound on'};$('quit').onclick=finish}
-function resume(){document.activeElement?.blur();$('modal').hidden=true;state='play'}
+function resume(){audio();document.activeElement?.blur();$('modal').hidden=true;state='play'}
 function mute(){save.mute=!save.mute;store();audio();$('snd').textContent=save.mute?'Sound off':'Sound on'}
-function finish(){if(state=='over')return;state='over';const w=G.won,earn=G.btn+Math.floor(G.t/15)+(w?60:0),rec=G.t>save.best;save.buttons+=earn;save.best=Math.max(save.best,G.t);if(w)save.wins++;store();sfx(w?'level':'bad');
- modal(`<h2>${w?'Sunday is saved':'Back to the chores'}</h2><p>${w?'The Monday has gone home. Kopi and Susu are already asleep by the fire.':G.t<120?'Tip: keep the heartstring stretched across the crowd, not behind you.':'Tip: hold the hug until you are surrounded. It heals and clears incoming pings.'}${rec&&!w?' That is your longest run yet.':''}</p><div class="nums"><div><b>${fmt(G.t)}</b>survived</div><div><b>${G.lv}</b>level</div><div><b>${G.kills}</b>chores done</div><div><b>+${earn}</b>buttons</div></div><div class="row"><button class="go" id="again">Play again</button><button id="oshop">Cosy corner</button><button id="ohome">Title screen</button></div>`);
- const{who,two,map}=G;$('again').onclick=()=>newRun(who,two,map);$('ohome').onclick=home;$('oshop').onclick=()=>{home();shop()}}
-function home(){state='title';$('modal').hidden=true;$('hud').hidden=true;$('title').hidden=false;$('snd').textContent=save.mute?'Sound off':'Sound on';$('best').textContent=(save.best?`Longest run ${fmt(save.best)} · `:'')+`${save.buttons} buttons`+(save.wins?` · Sundays saved: ${save.wins}`:'')}
+function finish(){if(state=='over')return;state='over';const w=G.won,earn=G.btn+Math.floor(G.t/15)+(w?60:0),rec=G.t>save.best;save.buttons+=earn;save.best=Math.max(save.best,G.t);if(w){save.wins++;if(G.two)save.coop=(save.coop|0)+1}const got=fresh();store();sfx(w?'level':'bad');
+ modal(`<h2>${w?'Sunday is saved':'Back to the chores'}</h2><p>${w?'The Monday has gone home. Kopi and Susu are already asleep by the fire.':G.t<120?'Tip: keep the heartstring stretched across the crowd, not behind you.':'Tip: hold the hug until you are surrounded. It heals and clears incoming pings.'}${rec&&!w?' That is your longest run yet.':''}</p><div class="nums"><div><b>${fmt(G.t)}</b>survived</div><div><b>${G.lv}</b>level</div><div><b>${G.kills}</b>chores done</div><div><b>+${earn}</b>buttons</div></div>${got.length?`<div class="got"><div id="gotpic"></div><span><b>New outfits unlocked</b>${got.map(k=>SETS[k].n).join(", ")}. Try them on in the wardrobe.</span></div>`:""}<div class="row"><button class="go" id="again">Play again</button>${got.length?`<button id="oward">Wardrobe</button>`:""}<button id="oshop">Cosy corner</button><button id="ohome">Title screen</button></div>`);
+ if(got.length){for(const w of['panda','bear'])$('gotpic').append(face(w,got[0]));$('oward').onclick=()=>{home();wardrobe(home)}}const{who,two,map}=G;$('again').onclick=()=>newRun(who,two,map);$('ohome').onclick=home;$('oshop').onclick=()=>{home();shop()}}
+function home(){$('wardb').textContent=fresh().length?'Wardrobe: new!':'Wardrobe';state='title';$('modal').hidden=true;$('hud').hidden=true;$('title').hidden=false;$('snd').textContent=save.mute?'Sound off':'Sound on';$('best').textContent=(save.best?`Longest run ${fmt(save.best)} · `:'')+`${save.buttons} buttons`+(save.wins?` · Sundays saved: ${save.wins}`:'')}
 function shop(){modal(`<h2>Cosy corner</h2><p>You have <b>${save.buttons}</b> buttons. These upgrades last for every run.</p><div class="shop">${Object.entries(HOME).map(([k,[n,d]])=>`<div><span><b>${n}</b> ${ups(k)}/5<small>${d} each level</small></span><button data-k="${k}" ${ups(k)>4||save.buttons<price(k)?'disabled':''}>${ups(k)>4?'Full':price(k)+' buttons'}</button></div>`).join('')}</div><div class="row"><button class="go" id="cl">Done</button></div>`);
  document.querySelectorAll('.shop button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,p=price(k);if(ups(k)<5&&save.buttons>=p){save.buttons-=p;save.up[k]=ups(k)+1;store();shop()}});$('cl').onclick=home}
-function help(){modal(`<h2>How to play</h2><p><b>1 player.</b> Move with WASD or the arrow keys, or drag on a touch screen. Attacks fire on their own. Your partner circles you, and saves you once per run when your health runs out.</p><p><b>Hero upgrades.</b> Kopi and Susu each have their own five level training in the level up cards.</p><p><b>Roll</b> (F or /, or a quick tap) dodges everything for a moment. It recharges in about two seconds.</p><p><b>Red marks</b> on the ground show where an attack will land. Get out before they fill.</p><p><b>2 players.</b> Susu moves with WASD, Kopi with the arrow keys. F rolls Susu and / rolls Kopi. On a touch screen, drag or tap on the left or right half. Each has their own health. Stand beside a fallen partner for two seconds, or use Hug, to bring them back. If both fall, the run ends.</p><p><b>Heartstring.</b> The thread between the pair cuts chores. Sweep it through the crowd.</p><p><b>Hug</b> (Space, or Enter) fills as you clear chores. It blasts everything nearby, heals 20 and wipes incoming pings.</p><p><b>Swap</b> (Q, 1 player only) changes who leads. Susu walks 12% faster; Kopi takes 25% less damage.</p><p><b>Golden baskets</b> hold upgrades, and sometimes a secret. The cheat sheet has the hints.</p><p>Trees block everyone except bosses. Esc pauses, M mutes.</p><div class="row"><button class="go" id="cl">Got it</button></div>`);$('cl').onclick=home}
+function help(){modal(`<h2>How to play</h2>${TOUCH?'<p><b>On a phone.</b> Drag anywhere to move and tap to roll. Turn the phone sideways to see more.</p>':''}<p><b>1 player.</b> Move with WASD or the arrow keys, or drag on a touch screen. Attacks fire on their own. Your partner circles you, and saves you once per run when your health runs out.</p><p><b>Hero upgrades.</b> Kopi and Susu each have their own five level training in the level up cards.</p><p><b>Roll</b> (F or /, or a quick tap) dodges everything for a moment. It recharges in about two seconds.</p><p><b>Red marks</b> on the ground show where an attack will land. Get out before they fill.</p><p><b>2 players.</b> Susu moves with WASD, Kopi with the arrow keys. F rolls Susu and / rolls Kopi. On a touch screen, drag or tap on the left or right half. Each has their own health. Stand beside a fallen partner for two seconds, or use Hug, to bring them back. If both fall, the run ends.</p><p><b>Heartstring.</b> The thread between the pair cuts chores. Sweep it through the crowd.</p><p><b>Hug</b> (Space, or Enter) fills as you clear chores. It blasts everything nearby, heals 20 and wipes incoming pings.</p><p><b>Swap</b> (Q, 1 player only) changes who leads. Susu walks 12% faster; Kopi takes 25% less damage.</p><p><b>Golden baskets</b> hold upgrades, and sometimes a secret. The cheat sheet has the hints.</p><p>Trees block everyone except bosses. Esc pauses, M mutes.</p><div class="row"><button class="go" id="cl">Got it</button></div>`);$('cl').onclick=home}
 
 /* ---------- input ---------- */
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(state=='play'&&(k==' '||k=='/'||k=='enter'||k.startsWith('arrow')))e.preventDefault();keys[k]=true;if(e.repeat)return;
@@ -566,8 +618,14 @@ addEventListener('blur',()=>{for(const k in keys)keys[k]=false;for(const j of jo
 cv.addEventListener('pointerdown',e=>{if(state!='play')return;const j=joys[G.two&&e.clientX>W/2?1:0];if(j.on)return;Object.assign(j,{on:true,id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0,t:performance.now(),far:0});try{cv.setPointerCapture(e.pointerId)}catch(_){}});
 cv.addEventListener('pointermove',e=>{const j=joys.find(q=>q.on&&q.id===e.pointerId);if(!j)return;const x=(e.clientX-j.x)/50,y=(e.clientY-j.y)/50,m=Math.max(1,Math.hypot(x,y));j.dx=x/m;j.dy=y/m;j.far=Math.max(j.far,Math.hypot(x,y)*50)});
 for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{for(const j of joys)if(j.on&&j.id===e.pointerId){j.on=false;if(n=='pointerup'&&state=='play'&&j.far<12&&performance.now()-j.t<220)doRoll(G.two?j==joys[0]?G.h.panda:G.h.bear:lead())}});
-$('p1').onclick=()=>setup(false);$('p2').onclick=()=>setup(true);$('sheetb').onclick=()=>sheet(home);$('shopb').onclick=shop;$('helpb').onclick=help;$('snd').onclick=mute;$('pauseb').onclick=pause;
+$('p1').onclick=()=>setup(false);$('p2').onclick=()=>setup(true);$('sheetb').onclick=()=>sheet(home);$('wardb').onclick=()=>wardrobe(home);$('shopb').onclick=shop;$('helpb').onclick=help;$('snd').onclick=mute;$('pauseb').onclick=pause;
 $('hug').onpointerdown=e=>{e.preventDefault();doHug()};$('roll').onpointerdown=e=>{e.preventDefault();doRoll(lead())};$('swap').onpointerdown=e=>{e.preventDefault();doSwap()};
+
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+// full screen where the browser allows it; phones also turn sideways if they can
+{const el=document.documentElement,ask=el.requestFullscreen||el.webkitRequestFullscreen,b=$('fs');b.hidden=!ask;const on=()=>document.fullscreenElement||document.webkitFullscreenElement;
+b.onclick=async()=>{try{if(on())await(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{await ask.call(el);if(TOUCH)await screen.orientation?.lock?.('landscape')}}catch(e){}};
+for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,()=>{b.textContent=on()?'Exit full screen':'Full screen';size()})}
 
 /* ---------- loop ---------- */
 const hv={};const set=(k,v,f)=>{if(hv[k]!==v){hv[k]=v;f(v)}};
@@ -576,10 +634,10 @@ function hud(){set('t',fmt(G.t),v=>$('time').textContent=v);set('l','Level '+G.l
  if(G.two){set('h2',pc(G.h.bear.hp/S.max/BAL.hp2),v=>$('hpb').style.width=v);set('w2',bar(G.h.bear,'Kopi'),v=>$('lead2').textContent=v)}set('r',lead().rcd>0,v=>$('roll').style.opacity=v?.5:1);set('c',`${G.kills} chores · ${G.btn} buttons`,v=>$('cnt').textContent=v);
  set('g',Math.floor(G.hug),v=>{$('hug').style.setProperty('--p',v+'%');$('hug').classList.toggle('ready',v>=100)});set('b',G.boss?G.boss.b.boss:'',v=>{$('boss').hidden=!v;$('boss').firstElementChild.textContent=v});if(G.boss)set('bh',(G.boss.hp/G.boss.max*100).toFixed(1),v=>$('boss').querySelector('i').style.width=v+'%')}
 let prev=performance.now();
-function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-prev)/1000);prev=now;T+=dt;if(state=='play'){for(let i=0,n=dt>.025?2:1;i<n&&state=='play';i++)update(dt/n);music(dt)}if(G&&state!='title')hud();render()}
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-prev)/1000);prev=now;T+=dt;if(state=='play'&&Q>1){slow=slow*.98+(dt>.024?.02:0);if(slow>.5){Q=Q>1.5?1.5:1;slow=0;size()}}if(state=='play'){for(let i=0,n=dt>.025?2:1;i<n&&state=='play';i++)update(dt/n);music(dt)}if(G&&state!='title')hud();render()}
 home();requestAnimationFrame(loop);
 // draw walk frames ahead of time, one per idle slice
 {const q=[];for(const w of['panda','bear'])for(const e of[0,2]){for(let i=0;i<12;i++)q.push([w,true,i,e]);for(let i=0;i<10;i++)q.push([w,false,i,e])}const warm=()=>{const a=q.shift();if(a){heroFrame(...a);setTimeout(warm,12)}};setTimeout(warm,300)}
-window.sosDebug={BAL,FOE,SPR,FX,MAP,heroFrame,icon,get G(){return G},get S(){return S},get state(){return state},update,choose,take,doRoll,sheet,setup,openBasket,home,newRun,keys,doHug,opts:()=>opts,render,save};
+window.sosDebug={SETS,wardrobe,finish,get Q(){return Q},BAL,FOE,SPR,FX,MAP,heroFrame,icon,get G(){return G},get S(){return S},get state(){return state},update,choose,take,doRoll,sheet,setup,openBasket,home,newRun,keys,doHug,opts:()=>opts,render,save};
 }
 </script></body></html>

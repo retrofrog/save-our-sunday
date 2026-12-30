@@ -19,7 +19,17 @@ Or run it yourself: download or clone this repo and open `index.html` in Chrome,
 | Hug | Space or Enter | Space or Enter | Space or Enter |
 | Swap leader | Q | | |
 
-Esc pauses, M mutes and F11 toggles full screen (Windows app only).
+Esc pauses and M mutes. The title screen has a full screen button where the browser supports it.
+
+**On a phone or tablet:** drag to move and tap to roll. With 2 players, each person uses their own half of the screen, and playing sideways gives more room.
+
+## Outfits to unlock
+
+| Set | How to earn it |
+|---|---|
+| Pyjama party | Send The Monday home once |
+| Bee and honey | Win a 2 player run |
+| Star heroes | Find 6 secrets |
 
 ## Windows app (optional, on hold)
 
