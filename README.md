@@ -4,12 +4,9 @@
 
 A cute roguelike survivor game for one or two players. Kopi the bear and Susu the panda went camping, and the chores came too. Last eight minutes in the forest or jungle, then send The Monday home.
 
-## Play on Windows
+## Play in the browser
 
-1. Open the [latest release](../../releases/latest).
-2. Download `SaveOurSunday-<version>-portable.exe` and double-click it. There is nothing to install.
-
-The file is not code-signed, so Windows SmartScreen may warn you the first time. Choose **More info**, then **Run anyway**. The game needs 64-bit Windows 10 or later and works offline.
+Download or clone this repo and open `index.html` in Chrome, Edge or Firefox. The whole game is that one file: there is nothing to install or build. It also works on a phone or tablet with touch controls.
 
 ## Controls
 
@@ -22,9 +19,18 @@ The file is not code-signed, so Windows SmartScreen may warn you the first time.
 
 Esc pauses, M mutes and F11 toggles full screen (Windows app only).
 
+## Windows app (optional, on hold)
+
+The browser version comes first for now, so this build may be older than the game.
+
+1. Open the [latest release](../../releases/latest).
+2. Download `SaveOurSunday-<version>-portable.exe` and double-click it. There is nothing to install.
+
+The file is not code-signed, so Windows SmartScreen may warn you the first time. Choose **More info**, then **Run anyway**. The game needs 64-bit Windows 10 or later and works offline.
+
 ## Work on the game
 
-The whole game is `index.html`. Open it in a browser to play or test it.
+The whole game is `index.html`. Edit it and refresh the browser to see the change. The commands below are only for the Windows app.
 
 ```
 npm install
