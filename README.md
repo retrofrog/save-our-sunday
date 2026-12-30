@@ -6,7 +6,9 @@ A cute roguelike survivor game for one or two players. Kopi the bear and Susu th
 
 ## Play in the browser
 
-Download or clone this repo and open `index.html` in Chrome, Edge or Firefox. The whole game is that one file: there is nothing to install or build. It also works on a phone or tablet with touch controls.
+**[Play now](https://retrofrog.github.io/save-our-sunday/)**
+
+Or run it yourself: download or clone this repo and open `index.html` in Chrome, Edge or Firefox. The whole game is that one file: there is nothing to install or build. It also works on a phone or tablet with touch controls.
 
 ## Controls
 
