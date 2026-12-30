@@ -1,14 +1,16 @@
 # Save Our Sunday
 
-![Title screen](docs/title.png)
+## ▶ [Play it live in your browser](https://retrofrog.github.io/save-our-sunday/)
+
+Free, with no login or install. Works on PC and phone.
+
+[![Title screen: click to play](docs/title.png)](https://retrofrog.github.io/save-our-sunday/)
 
 A cute roguelike survivor game for one or two players. Kopi the bear and Susu the panda went camping, and the chores came too. Last eight minutes in the forest or jungle, then send The Monday home.
 
-## Play in the browser
+## Run it yourself
 
-**[Play now](https://retrofrog.github.io/save-our-sunday/)**
-
-Or run it yourself: download or clone this repo and open `index.html` in Chrome, Edge or Firefox. The whole game is that one file: there is nothing to install or build. It also works on a phone or tablet with touch controls.
+Download or clone this repo and open `index.html` in Chrome, Edge or Firefox. The whole game is that one file: there is nothing to install or build. It also works on a phone or tablet with touch controls.
 
 ## Controls
 
