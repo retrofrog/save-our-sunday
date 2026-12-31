@@ -26,6 +26,10 @@ Unduh atau clone repo ini, lalu buka `index.html` di Chrome, Edge, atau Firefox.
 
 **Di ponsel atau tablet:** geser jari untuk berjalan dan ketuk layar untuk berguling. Miringkan ponsel agar tampilan lebih luas.
 
+## Menyimpan permainan
+
+Permainan tersimpan otomatis di browser. Jika halaman ditutup di tengah permainan, pilih **Lanjutkan** di menu utama. Untuk memindahkan koin, kostum, dan kemajuan lain ke perangkat lain, gunakan kode di menu **Cadangan**.
+
 ## Isi permainan
 
 - **11 serangan dan 11 perlengkapan.** Kartu langka menaikkan 2 level, dan kartu sangat langka menaikkan 3 level.
