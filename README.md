@@ -6,7 +6,7 @@ Game ini gratis dan dapat dimainkan di komputer atau ponsel tanpa pendaftaran da
 
 [![Layar judul: klik untuk bermain](docs/title.png)](https://retrofrog.github.io/save-our-sunday/)
 
-Save Our Sunday adalah game *roguelike survivor* untuk satu pemain. Dudu si beruang dan Bubu si panda ingin beristirahat pada hari Minggu, tetapi cucian, laporan, dan revisi datang menyerang. Bertahanlah selama 8 menit di kantor, kota, atau hutan, lalu kalahkan Si Senin.
+Save Our Sunday adalah game *roguelike survivor* untuk satu pemain. Dudu si beruang dan Bubu si panda ingin beristirahat pada hari Minggu, tetapi cucian, laporan, dan revisi datang menyerang. Bertahanlah selama 8 menit di kantor, kota, atau hutan, lalu kalahkan Si Senin. Permainan ini sengaja dibuat sulit, dan musuh terus bertambah kuat sampai akhir.
 
 ## Menjalankan game di komputer sendiri
 
@@ -69,7 +69,7 @@ Dudu dan Bubu dibuat di Blender. Model, kostum, dan animasinya ada di `blender/h
 blender -b --factory-startup -P blender/heroes.py -- frames sheet bubu:berry
 ```
 
-Perabot kantor dan benda di kota ada di `blender/props.py`. Semua musuh dan bos beserta animasinya ada di `blender/enemies.py`. Setelah semuanya dirender (kostum memakai mode `sheet` dan `portrait`), jalankan `scripts/pack_heroes.py` untuk membuat gambar di `assets`.
+Perabot kantor dan benda di kota ada di `blender/props.py`. Semua musuh dan bos beserta animasinya ada di `blender/enemies.py`. Senjata dan barang yang jatuh ada di `blender/weapons.py`. Setelah semuanya dirender (kostum memakai mode `sheet` dan `portrait`), jalankan `scripts/pack_heroes.py` untuk membuat gambar di `assets`.
 
 Perintah di bawah ini hanya untuk aplikasi Windows.
 

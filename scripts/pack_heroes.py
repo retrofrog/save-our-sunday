@@ -1,6 +1,6 @@
-"""Packs the renders from blender/heroes.py, props.py and enemies.py into the sprite sheets the game loads.
+"""Packs the renders from blender/heroes.py, props.py, enemies.py and weapons.py into the sprite sheets the game loads.
 
-uv run --no-project --with pillow python scripts/pack_heroes.py HERO_FRAMES_DIR PROPS_DIR ENEMY_FRAMES_DIR [outfit ... | none]
+uv run --no-project --with pillow python scripts/pack_heroes.py HERO_FRAMES_DIR PROPS_DIR ENEMY_OR_WEAPON_FRAMES_DIR [outfit ... | none]
 """
 import sys
 from pathlib import Path
@@ -24,12 +24,12 @@ for i, p in enumerate(ps): s.paste(p, (i % 7 * w, i // 7 * h))
 s.save(out / 'portraits.webp', quality=90, method=6)
 for f in Path(sys.argv[2]).glob('x-*.png') if len(sys.argv) > 2 else []:                 # props and enemies from blender/props.py
     Image.open(f).save(out / f'{f.stem[2:]}.webp', quality=90, method=6)
-for d in sorted(Path(sys.argv[3]).iterdir()) if len(sys.argv) > 3 else []:                       # enemies: 6 pictures a row
+for d in sorted(Path(sys.argv[3]).iterdir()) if len(sys.argv) > 3 else []:                       # enemies and weapons: 6 pictures a row
     fs = sorted(d.glob('*.png'))
     if not fs: continue
     w, h = Image.open(fs[0]).size
     s = Image.new('RGBA', (w * 6, h * -(-len(fs) // 6)))
     for i, f in enumerate(fs): s.paste(Image.open(f), (i % 6 * w, i // 6 * h))
-    s.save(out / f'e-{d.name}.webp', quality=86, alpha_quality=90, method=5)
+    s.save(out / f'{"w" if len(fs) == 12 else "e"}-{d.name}.webp', quality=86, alpha_quality=90, method=5)
     if len(fs) == 20: Image.open(fs[0]).save(out / f'{d.name}.webp', quality=88, method=6)   # bosses also get a still for menus
 print({f.name: f.stat().st_size // 1024 for f in sorted(out.glob('*.webp'))})
