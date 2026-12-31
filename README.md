@@ -29,6 +29,7 @@ Unduh atau clone repo ini, lalu buka `index.html` di Chrome, Edge, atau Firefox.
 ## Isi permainan
 
 - **11 serangan dan 11 perlengkapan.** Kartu langka menaikkan 2 level, dan kartu sangat langka menaikkan 3 level.
+- **Serangan awal yang dapat dipilih.** Bubu memiliki 4 pilihan dan Dudu memiliki 5 pilihan. Sebagian terbuka setelah kamu menaikkannya ke level 5.
 - **6 gabungan serangan dan 13 rahasia.**
 - **5 bonus:** magnet, kentongan, es teh manis, sambal pedas, dan payung.
 - **9 pusaka.** Kamu dapat memilih satu dari tiga pusaka setiap kali mengalahkan bos.
