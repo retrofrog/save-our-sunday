@@ -63,7 +63,7 @@ Dudu dan Bubu dibuat di Blender. Model, kostum, dan animasinya ada di `blender/h
 blender -b --factory-startup -P blender/heroes.py -- frames sheet bubu:berry
 ```
 
-Perabot kantor, benda di kota, dan musuh bertema pekerjaan ada di `blender/props.py`. Setelah semuanya dirender (kostum memakai mode `sheet` dan `portrait`), jalankan `scripts/pack_heroes.py` untuk membuat gambar di `assets`.
+Perabot kantor dan benda di kota ada di `blender/props.py`. Semua musuh dan bos beserta animasinya ada di `blender/enemies.py`. Setelah semuanya dirender (kostum memakai mode `sheet` dan `portrait`), jalankan `scripts/pack_heroes.py` untuk membuat gambar di `assets`.
 
 Perintah di bawah ini hanya untuk aplikasi Windows.
 

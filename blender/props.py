@@ -1,4 +1,4 @@
-"""Furniture, street props and work-themed enemies for Save Our Sunday, in the same style as heroes.py.
+"""Furniture and street props for Save Our Sunday, in the same style as heroes.py.
 
 blender -b --factory-startup -P blender/props.py -- OUT_DIR [name ...]
 """
@@ -9,7 +9,7 @@ import heroes as H
 from heroes import ball, lathe, tube, plate, empty, obj, STAR, HEART
 
 PPU = 130                              # pixels per Blender unit
-OUT = H.args[0]; WANT = H.args[1:]
+OUT, WANT = H.args[0], H.args[1:]
 
 def box(col, par, loc, size, r=.05, rot=(0, 0, 0), line=.034):
     b = bmesh.new(); bmesh.ops.create_cube(b, size=1)
@@ -130,7 +130,7 @@ def kucing(p):
     for x in (-.1, 0, .1): tube(d, p, [(x, -.3, 1.31), (x, -.36, 1.2)], .025, line=0)
     ball('#ff8a8a', p, (0, -.475, .9), (.035, .025, .025), line=0); tube('#35201f', p, [(-.06, -.465, .85), (0, -.475, .875), (.06, -.465, .85)], .014, line=0); tube(d, p, [(.3, .3, .3), (.62, .3, .45), (.62, .3, .85)], .08); box('#f0566b', p, (0, -.13, .66), (.5, .42, .08), r=.03, line=.018)
 
-# ---------- enemies ----------
+# ---------- work enemies (animated by enemies.py) ----------
 def laporan(p):
     feet(p, .24, '#8a93b8')
     for i in range(4): box(['#e6ebf7', '#ffffff'][i % 2], p, ((i % 2) * .03 - .015, .2 - i * .1, .82), (1.02, .1, 1.3), r=.03, rot=(0, (i - 1.5) * .018, 0), line=.03)
@@ -164,10 +164,9 @@ def chat(p):
 PROPS = {
     'meja': (meja, 3.5, 2.95, .85, 24), 'lemari': (lemari, 1.9, 3.55, .5, 20), 'dispenser': (dispenser, 1.3, 3.1, .45, 20), 'tanaman': (tanaman, 2.4, 2.75, .45, 18),
     'kertas': (kertas, 1.9, 1.3, .6, 40), 'kursi': (kursi, 1.4, 2.4, .45, 22), 'kardus': (kardus, 1.4, 2.0, .45, 24), 'potkecil': (potkecil, 1.4, 1.5, .3, 20), 'mesinkopi': (mesinkopi, 1.7, 3.1, .5, 16),
-    'pohonkota': (pohonkota, 2.5, 3.65, .55, 18), 'lampu': (lampu, 2.0, 3.45, .3, 14), 'motor': (motor, 2.4, 1.85, .35, 16), 'cone': (cone, .95, 1.2, .3, 20), 'bangku': (bangku, 2.1, 1.55, .35, 22), 'potbunga': (potbunga, 1.55, 1.1, .3, 20), 'gerobak': (gerobak, 2.6, 3.1, .6, 16), 'kucing': (kucing, 1.6, 1.95, .22, 10),
-    'laporan': (laporan, 1.45, 2.0, .15, 9), 'revisi': (revisi, 1.75, 1.75, .15, 9), 'printer': (printer, 1.75, 2.35, .3, 12), 'keranjang': (keranjang, 1.7, 1.75, .2, 12), 'laptop': (laptop, 1.65, 2.3, .3, 11), 'chat': (chat, 1.55, 1.4, .1, 6)}
+    'pohonkota': (pohonkota, 2.5, 3.65, .55, 18), 'lampu': (lampu, 2.0, 3.45, .3, 14), 'motor': (motor, 2.4, 1.85, .35, 16), 'cone': (cone, .95, 1.2, .3, 20), 'bangku': (bangku, 2.1, 1.55, .35, 22), 'potbunga': (potbunga, 1.55, 1.1, .3, 20), 'gerobak': (gerobak, 2.6, 3.1, .6, 16), 'kucing': (kucing, 1.6, 1.95, .22, 10)}
 
-for name in WANT or PROPS:
+for name in (WANT or PROPS) if __name__ == '__main__' else []:
     make, w, h, b, el = PROPS[name]; sc = H.stage(); root = empty('root', None); make(root); e = math.radians(el)
     sc.render.resolution_x, sc.render.resolution_y = round(w * PPU), round(h * PPU); cam = sc.camera; cam.data.ortho_scale = max(w, h)
     t = Vector((0, math.sin(e), math.cos(e))) * (h / 2 - b); cam.location = t + Vector((0, -math.cos(e), math.sin(e))) * 12; cam.rotation_euler = (math.pi / 2 - e, 0, 0)
