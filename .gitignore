@@ -3,3 +3,4 @@ dist/
 desktop/app/
 v[0-9]*-*.html
 dev-tests/
+__pycache__/

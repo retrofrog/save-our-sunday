@@ -1,60 +1,81 @@
 # Save Our Sunday
 
-## ▶ [Play it live in your browser](https://retrofrog.github.io/save-our-sunday/)
+## ▶ [Mainkan di browser](https://retrofrog.github.io/save-our-sunday/)
 
-Free, with no login or install. Works on PC and phone.
+Game ini gratis dan dapat dimainkan di komputer atau ponsel tanpa pendaftaran dan pemasangan.
 
-[![Title screen: click to play](docs/title.png)](https://retrofrog.github.io/save-our-sunday/)
+[![Layar judul: klik untuk bermain](docs/title.png)](https://retrofrog.github.io/save-our-sunday/)
 
-A cute roguelike survivor game for one or two players. Kopi the bear and Susu the panda went camping, and the chores came too. Last eight minutes in the forest or jungle, then send The Monday home.
+Save Our Sunday adalah game *roguelike survivor* untuk satu pemain. Dudu si beruang dan Bubu si panda ingin beristirahat pada hari Minggu, tetapi cucian, laporan, dan revisi datang menyerang. Bertahanlah selama 8 menit di kantor, kota, atau hutan, lalu kalahkan Si Senin.
 
-## Run it yourself
+## Menjalankan game di komputer sendiri
 
-Download or clone this repo and open `index.html` in Chrome, Edge or Firefox. The whole game is that one file: there is nothing to install or build. It also works on a phone or tablet with touch controls.
+Unduh atau clone repo ini, lalu buka `index.html` di Chrome, Edge, atau Firefox. Kamu tidak perlu memasang apa pun, tetapi folder `assets` harus berada di tempat yang sama dengan `index.html`. Di ponsel dan tablet, game ini dimainkan dengan layar sentuh.
 
-## Controls
+## Kontrol
 
-| Action | 1 player | 2 players: Susu | 2 players: Kopi |
-|---|---|---|---|
-| Move | WASD or arrows | WASD | Arrow keys |
-| Roll | F | F | / |
-| Hug | Space or Enter | Space or Enter | Space or Enter |
-| Swap leader | Q | | |
-
-Esc pauses and M mutes. The title screen has a full screen button where the browser supports it.
-
-**On a phone or tablet:** drag to move and tap to roll. With 2 players, each person uses their own half of the screen, and playing sideways gives more room.
-
-## Outfits to unlock
-
-| Set | How to earn it |
+| Aksi | Tombol |
 |---|---|
-| Pyjama party | Send The Monday home once |
-| Bee and honey | Win a 2 player run |
-| Star heroes | Find 6 secrets |
+| Berjalan | WASD atau tombol panah |
+| Berguling | F atau / |
+| Peluk | Spasi atau Enter |
+| Ganti karakter | Q |
+| Pilih kartu | 1, 2, 3 |
+| Jeda | Esc |
+| Matikan suara | M |
 
-## Windows app (optional, on hold)
+**Di ponsel atau tablet:** geser jari untuk berjalan dan ketuk layar untuk berguling. Miringkan ponsel agar tampilan lebih luas.
 
-The browser version comes first for now, so this build may be older than the game.
+## Isi permainan
 
-1. Open the [latest release](../../releases/latest).
-2. Download `SaveOurSunday-<version>-portable.exe` and double-click it. There is nothing to install.
+- **11 serangan dan 11 perlengkapan.** Kartu langka menaikkan 2 level, dan kartu sangat langka menaikkan 3 level.
+- **6 gabungan serangan dan 13 rahasia.**
+- **5 bonus:** magnet, kentongan, es teh manis, sambal pedas, dan payung.
+- **9 pusaka.** Kamu dapat memilih satu dari tiga pusaka setiap kali mengalahkan bos.
+- **4 lokasi:** kantor, kota, hutan pinus, dan hutan tropis.
+- **15 jenis musuh** dan 4 jenis musuh khusus: berperisai, cepat, membelah, dan peledak.
+- **7 bos.** Setiap bos menjadi lebih kuat saat nyawanya tinggal setengah. Pertarungan melawan Si Senin memiliki 3 babak.
 
-The file is not code-signed, so Windows SmartScreen may warn you the first time. Choose **More info**, then **Run anyway**. The game needs 64-bit Windows 10 or later and works offline.
+## Kostum yang dapat dibuka
 
-## Work on the game
+| Kostum | Cara membukanya |
+|---|---|
+| Pesta piyama | Kalahkan Si Senin satu kali |
+| Lebah dan madu | Kalahkan 10 bos |
+| Pahlawan bintang | Temukan 6 rahasia |
 
-The whole game is `index.html`. Edit it and refresh the browser to see the change. The commands below are only for the Windows app.
+## Aplikasi Windows (opsional, sedang ditunda)
+
+Saat ini versi browser lebih diutamakan. Aplikasi Windows mungkin belum memuat perubahan terbaru.
+
+1. Buka [rilis terbaru](../../releases/latest).
+2. Unduh `SaveOurSunday-<versi>-portable.exe`, lalu klik dua kali. Aplikasi akan langsung terbuka tanpa pemasangan.
+
+Berkas ini belum memiliki tanda tangan digital, sehingga Windows SmartScreen mungkin memberi peringatan saat pertama kali dibuka. Pilih **More info**, lalu **Run anyway**. Aplikasi ini membutuhkan Windows 10 64-bit atau yang lebih baru dan dapat berjalan tanpa internet.
+
+## Mengembangkan game
+
+Kode game ada di `index.html`. Ubah file itu, lalu muat ulang browser untuk melihat hasilnya.
+
+Dudu dan Bubu dibuat di Blender. Model, kostum, dan animasinya ada di `blender/heroes.py`, dan file `.blend` di folder yang sama bisa langsung dibuka. Untuk merender ulang satu kostum:
+
+```
+blender -b --factory-startup -P blender/heroes.py -- frames sheet bubu:berry
+```
+
+Perabot kantor, benda di kota, dan musuh bertema pekerjaan ada di `blender/props.py`. Setelah semuanya dirender (kostum memakai mode `sheet` dan `portrait`), jalankan `scripts/pack_heroes.py` untuk membuat gambar di `assets`.
+
+Perintah di bawah ini hanya untuk aplikasi Windows.
 
 ```
 npm install
-npm start              # run the desktop app
-npm run build:win      # portable .exe in dist/
-npm run build:installer  # installer, on Windows only
+npm start              # menjalankan aplikasi desktop
+npm run build:win      # .exe portabel di dist/
+npm run build:installer  # installer, hanya di Windows
 ```
 
-`scripts/prepare.js` copies the game into `desktop/app` and swaps the online font for the bundled one.
+`scripts/prepare.js` menyalin game dan folder `assets` ke `desktop/app` dan mengganti font online dengan font bawaan.
 
-## Credits
+## Kredit
 
-The Grandstander font is used under the SIL Open Font License. See `desktop/fonts/OFL.txt`.
+Game ini memakai font Grandstander dengan lisensi SIL Open Font License. Lihat `desktop/fonts/OFL.txt`.
