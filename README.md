@@ -39,6 +39,7 @@ Permainan tersimpan otomatis di browser. Jika halaman ditutup di tengah permaina
 - **9 pusaka.** Kamu dapat memilih satu dari tiga pusaka setiap kali mengalahkan bos.
 - **4 lokasi:** kantor, kota, hutan pinus, dan hutan tropis.
 - **15 jenis musuh** dan 4 jenis musuh khusus: berperisai, cepat, membelah, dan peledak.
+- **7 lagu.** Setiap lokasi memiliki musik sendiri, dan musiknya berubah saat bos datang. Volume musik dan efek suara dapat diatur terpisah.
 - **7 bos.** Setiap bos menjadi lebih kuat saat nyawanya tinggal setengah. Pertarungan melawan Si Senin memiliki 3 babak.
 
 ## Kostum yang dapat dibuka
